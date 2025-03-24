@@ -19,30 +19,37 @@ import io.github.RangoUnchained.Model.Entities.ObstacleEntity;
 import io.github.RangoUnchained.Model.Entities.PlayerEntity;
 import io.github.RangoUnchained.Model.Entities.ProjectileEntity;
 import io.github.RangoUnchained.Model.Systems.SimpleBodyFactory;
+import io.github.RangoUnchained.Views.Utils.Constants;
 
 public class EntityFactory {
 
     private EntityFactory() {}
 
     public static PlayerEntity createPlayerEntity(float x, float y, String spritePath, World world) {
+        // Create sprite first to get dimensions
+        SpriteComponent spriteComponent = new SpriteComponent(spritePath);
+
+        // Convert screen positions to physics positions
+        float physX = Constants.pixelsToMeters(x);
+        float physY = Constants.pixelsToMeters(y);
+
         BodyDef bodyDef = new BodyDef();
         bodyDef.type = BodyDef.BodyType.DynamicBody;
-        bodyDef.position.set(x, y);
+        bodyDef.position.set(physX, physY);
         bodyDef.fixedRotation = true;
 
         Body body = world.createBody(bodyDef);
         BodyComponent bodyComponent = new BodyComponent(bodyDef);
         bodyComponent.setBody(body);
 
-        SpriteComponent spriteComponent = new SpriteComponent(spritePath);
-        spriteComponent.getSprite().setPosition(x, y);
-        float width = spriteComponent.getSprite().getWidth();
-        float height = spriteComponent.getSprite().getHeight();
+        // Calculate width and height in meters
+        float width = Constants.pixelsToMeters(spriteComponent.getSprite().getWidth());
+        float height = Constants.pixelsToMeters(spriteComponent.getSprite().getHeight());
 
         InputComponent inputComponent = new InputComponent();
 
         PlayerEntity player = new PlayerEntity(bodyComponent, spriteComponent, inputComponent);
-        body.setUserData(player); // Attach entity to the body
+        body.setUserData(player);
 
         PolygonShape shape = new PolygonShape();
         shape.setAsBox(width/2, height/2);
@@ -57,44 +64,61 @@ public class EntityFactory {
         return player;
     }
 
+
     public static BallEntity createBallEntity(float x, float y, float radius, String spritePath, World world) {
+        // Convert initial position to meters
+        float physX = Constants.pixelsToMeters(x);
+        float physY = Constants.pixelsToMeters(y);
+        float physRadius = Constants.pixelsToMeters(radius);
+
         BodyDef bodyDef = new BodyDef();
         bodyDef.type = BodyDef.BodyType.DynamicBody;
-        bodyDef.position.set(x, y);
+        bodyDef.position.set(physX, physY);
         BodyComponent bodyComponent = new BodyComponent(bodyDef);
 
         StatComponent statComponent = new StatComponent();
 
         SpriteComponent spriteComponent = new SpriteComponent(spritePath);
+        // Set sprite position in pixels
         spriteComponent.getSprite().setPosition(x, y);
 
         BallEntity ball = new BallEntity(bodyComponent, statComponent, spriteComponent);
 
         FixtureDef fixtureDef = new FixtureDef();
-        Body body = world.createBody(bodyComponent.getBodyDef()); // Create body and attach to world from PhysicsSystem
+        Body body = world.createBody(bodyComponent.getBodyDef());
         bodyComponent.setBody(body);
-        body.setUserData(ball); // Attach entity to the body
-        fixtureDef.shape = new CircleShape();
-        fixtureDef.shape.setRadius(radius);
+        body.setUserData(ball);
+
+        CircleShape circleShape = new CircleShape();
+        circleShape.setRadius(physRadius);
+        fixtureDef.shape = circleShape;
         fixtureDef.density = 1f;
         fixtureDef.friction = 0.4f;
         fixtureDef.restitution = 1;
         body.createFixture(fixtureDef);
+        circleShape.dispose();
 
         return ball;
     }
 
     public static ObstacleEntity createObstacleEntity(float x, float y, float width, float height, String spritePath, BodyDef.BodyType bodyType, World world) {
+        // Convert to meters for physics body
+        float physX = Constants.pixelsToMeters(x);
+        float physY = Constants.pixelsToMeters(y);
+        float physWidth = Constants.pixelsToMeters(width);
+        float physHeight = Constants.pixelsToMeters(height);
+
         BodyDef bodyDef = new BodyDef();
         bodyDef.type = bodyType;
-        bodyDef.position.set(x + width/2, y + height/2);
+        // Center the body at the given coordinates in meters
+        bodyDef.position.set(physX + physWidth/2, physY + physHeight/2);
 
+        Body body = world.createBody(bodyDef);
         BodyComponent bodyComponent = new BodyComponent(bodyDef);
-        Body body = world.createBody(bodyComponent.getBodyDef()); // Create body and attach to world from PhysicsSystem
         bodyComponent.setBody(body);
 
         PolygonShape shape = new PolygonShape();
-        shape.setAsBox(width/2, height/2);
+        shape.setAsBox(Math.abs(physWidth/2), Math.abs(physHeight/2));
 
         FixtureDef fixtureDef = new FixtureDef();
         fixtureDef.shape = shape;
@@ -105,15 +129,12 @@ public class EntityFactory {
 
         SpriteComponent spriteComponent = new SpriteComponent(spritePath);
 
-        Texture texture = spriteComponent.getTexture();
-        texture.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
-        texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        // Set sprite size and position in pixels
         spriteComponent.getSprite().setSize(width, height);
         spriteComponent.getSprite().setPosition(x, y);
-        spriteComponent.getSprite().setRegion(0, 0, width / 64, height / 64);
 
         ObstacleEntity obstacleEntity = new ObstacleEntity(bodyComponent, spriteComponent);
-        body.setUserData(obstacleEntity); // Attach entity to the body
+        body.setUserData(obstacleEntity);
 
         return obstacleEntity;
     }

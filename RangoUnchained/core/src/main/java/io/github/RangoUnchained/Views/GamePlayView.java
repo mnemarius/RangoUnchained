@@ -1,9 +1,11 @@
 package io.github.RangoUnchained.Views;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.physics.box2d.Body;
+import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 
@@ -28,6 +30,7 @@ public class GamePlayView extends BaseScreen {
     private Texture playerTexture;
     private float playerX, playerY;
     private LevelController controller;
+    private Box2DDebugRenderer renderer;
 
 //    public GamePlayView(int level) {
 //        super(GameController.getInstance());
@@ -38,6 +41,7 @@ public class GamePlayView extends BaseScreen {
         controller = LevelController.getInstance();
         controller.initializeSystems();
         controller.initializeWorld();
+        renderer = new Box2DDebugRenderer();
     }
 
     @Override
@@ -49,19 +53,28 @@ public class GamePlayView extends BaseScreen {
 
     @Override
     public void render(float delta) {
-        super.render(delta);
+        // Clear the screen
+        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        // Update physics world first
+        // Update camera
+        camera.update();
+
+        // Step the physics world
         controller.getWorld().step(1/60f, 6, 2);
 
-        // Handle input and movement after physics update
+        // Handle input and movement
         controller.getInputSystem().handleInputSingleplayer();
         controller.getMovementSystem().updateEntityPosition();
 
-        // Update sprite positions based on physics bodies
+        // Update sprite positions
         controller.getPhysicsSystem().updatePhysics();
 
-        // Render everything
+        // Render debug lines
+        renderer.render(controller.getWorld(), camera.combined);
+
+        // Render sprites
+        batch.setProjectionMatrix(camera.combined);
         batch.begin();
         for (Entity e : controller.getEntities()) {
             Sprite sprite = ((SpriteComponent) e.getComponent(SpriteComponent.class)).getSprite();

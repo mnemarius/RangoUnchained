@@ -31,6 +31,8 @@ public abstract class BaseScreen extends ScreenAdapter {
 
         camera = new OrthographicCamera();
         viewport = new FitViewport(WORLD_WIDTH, WORLD_HEIGHT, camera);
+        camera.position.set(WORLD_WIDTH/2, WORLD_HEIGHT/2, 0);
+        camera.update();
         stage = new Stage(viewport);
     }
 

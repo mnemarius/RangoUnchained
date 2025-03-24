@@ -19,6 +19,7 @@ import io.github.RangoUnchained.Model.Systems.InputSystem;
 import io.github.RangoUnchained.Model.Systems.MovementSystem;
 import io.github.RangoUnchained.Model.Systems.PhysicsSystem;
 import io.github.RangoUnchained.Model.Systems.SimpleBodyFactory;
+import io.github.RangoUnchained.Views.Utils.Constants;
 
 public class LevelController {
 
@@ -70,24 +71,48 @@ public class LevelController {
     // Skal ta inn JSON etterhvert (tar inn info om hvilke entiteter vi vil ha på hvert level)
     // Initializes systems with entities
     public void initializeSystems() {
-        PlayerEntity player = EntityFactory.createPlayerEntity(200, 500, "Rango/Rango.png", world);
+        // Use pixel coordinates directly
+        PlayerEntity player = EntityFactory.createPlayerEntity(240f, 200f, "Rango/Rango.png", world);
         physicsSystem.addEntity(player);
         inputSystem.addEntity(player);
         movementSystem.addEntity(player);
         entities.add(player);
 
-        BallEntity ball = EntityFactory.createBallEntity(300, 500, 10f,"Balls/Big ball.png", world);
+        BallEntity ball = EntityFactory.createBallEntity(240f, 400f, 10f, "Balls/Big ball.png", world);
         physicsSystem.addEntity(ball);
         entities.add(ball);
 
-        System.out.println("Initialiserte riktig");
+        System.out.println("Initialisierte riktig");
     }
 
     public void initializeWorld() {
-        entities.add(EntityFactory.createObstacleEntity(Gdx.graphics.getWidth(), 0, -30f,Gdx.graphics.getHeight(), "Rango/Tongue.gif", BodyDef.BodyType.StaticBody, world)); // RIGHT WALL
-        entities.add(EntityFactory.createObstacleEntity(0,Gdx.graphics.getHeight(), Gdx.graphics.getWidth(),-30f, "Rango/Tongue.gif", BodyDef.BodyType.StaticBody, world)); // ROOF
-        entities.add(EntityFactory.createObstacleEntity(0,0, Gdx.graphics.getWidth(),30f, "Rango/Tongue.gif", BodyDef.BodyType.StaticBody, world)); // GROUND
-        entities.add(EntityFactory.createObstacleEntity(0,0, 30f,Gdx.graphics.getHeight(), "Rango/Tongue.gif", BodyDef.BodyType.StaticBody, world)); // LEFT WALL
+        float wallThickness = Constants.pixelsToMeters(30f);
+        float worldWidthPixels = 800f;
+        float worldHeightPixels = 480f;
+
+        // Right wall (at right edge of screen)
+        entities.add(EntityFactory.createObstacleEntity(
+            worldWidthPixels - 30f, 0f, 30f, worldHeightPixels,
+            "Rango/Tongue.gif", BodyDef.BodyType.StaticBody, world
+        ));
+
+        // Roof (at top of screen)
+        entities.add(EntityFactory.createObstacleEntity(
+            0f, worldHeightPixels - 30f, worldWidthPixels, 30f,
+            "Rango/Tongue.gif", BodyDef.BodyType.StaticBody, world
+        ));
+
+        // Ground (at bottom of screen)
+        entities.add(EntityFactory.createObstacleEntity(
+            0f, 0f, worldWidthPixels, 30f,
+            "Rango/Tongue.gif", BodyDef.BodyType.StaticBody, world
+        ));
+
+        // Left wall (at left edge of screen)
+        entities.add(EntityFactory.createObstacleEntity(
+            0f, 0f, 30f, worldHeightPixels,
+            "Rango/Tongue.gif", BodyDef.BodyType.StaticBody, world
+        ));
     }
 
     public MovementSystem getMovementSystem() {

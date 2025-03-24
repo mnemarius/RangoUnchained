@@ -22,6 +22,7 @@ import io.github.RangoUnchained.Model.Components.SpriteComponent;
 import io.github.RangoUnchained.Model.Entities.BallEntity;
 import io.github.RangoUnchained.Model.Entities.Entity;
 import io.github.RangoUnchained.Model.Entities.PlayerEntity;
+import io.github.RangoUnchained.Views.Utils.Constants;
 
 public class PhysicsSystem implements ContactListener, Systems {
 
@@ -38,10 +39,15 @@ public class PhysicsSystem implements ContactListener, Systems {
             Sprite sprite = ((SpriteComponent) e.getComponent(SpriteComponent.class)).getSprite();
             Body body = ((BodyComponent) e.getComponent(BodyComponent.class)).getBody();
 
-            sprite.setPosition(
-                body.getPosition().x - sprite.getWidth()/2,
-                body.getPosition().y - sprite.getHeight()/2
-            );
+            // Convert physics position to screen position
+            float screenX = Constants.metersToPixels(body.getPosition().x) - sprite.getWidth() / 2;
+            float screenY = Constants.metersToPixels(body.getPosition().y) - sprite.getHeight() / 2;
+
+            // Debug print
+            System.out.printf("Entity: Physics (%.2f, %.2f) Screen (%.2f, %.2f)%n",
+                body.getPosition().x, body.getPosition().y, screenX, screenY);
+
+            sprite.setPosition(screenX, screenY);
         }
     }
 

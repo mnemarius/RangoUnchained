@@ -25,22 +25,22 @@ public class MovementSystem implements Systems {
             Body body = bodyComponent.getBody();
 
             if (inputComponent.isShoot()) {
-                bodyComponent.getBody().setLinearVelocity(0, 0);
+                bodyComponent.getBody().setLinearVelocity(0,  bodyComponent.getBody().getLinearVelocity().y);
                 spriteComponent.getSprite().setPosition(body.getPosition().x, body.getPosition().y);
                 spriteComponent.animateSprite("Rango/Rango-shoot.png", 1);
 //                EntityFactory.createProjectileEntity(body.getPosition().x, body.getPosition().y, "Rango/Tounge.gif", );
                 System.out.println("SPACE");
                 return; //Play animation?
             } else if (inputComponent.isLeft()) {
-                bodyComponent.getBody().setLinearVelocity(-500, 0);
+                bodyComponent.getBody().setLinearVelocity(-10,  bodyComponent.getBody().getLinearVelocity().y);
                 spriteComponent.getSprite().setPosition(body.getPosition().x, body.getPosition().y);
                 System.out.println("Left");
             } else if (inputComponent.isRight()){
-                bodyComponent.getBody().setLinearVelocity(500, 0);
+                bodyComponent.getBody().setLinearVelocity(10,  bodyComponent.getBody().getLinearVelocity().y);
                 spriteComponent.getSprite().setPosition(body.getPosition().x, body.getPosition().y);
                 System.out.println("Right");
             } else {
-                bodyComponent.getBody().setLinearVelocity(0, 0);
+                bodyComponent.getBody().setLinearVelocity(0, bodyComponent.getBody().getLinearVelocity().y);
                 spriteComponent.getSprite().setPosition(body.getPosition().x, body.getPosition().y);
             }
         }

@@ -2,6 +2,7 @@ package io.github.RangoUnchained.Controllers;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.World;
 
@@ -12,10 +13,11 @@ import io.github.RangoUnchained.Model.Components.BodyComponent;
 import io.github.RangoUnchained.Model.Components.SpriteComponent;
 import io.github.RangoUnchained.Model.Entities.BallEntity;
 import io.github.RangoUnchained.Model.Entities.Entity;
-import io.github.RangoUnchained.Model.Entities.ObstacleEntity;
 import io.github.RangoUnchained.Model.Entities.PlayerEntity;
 import io.github.RangoUnchained.Model.Factories.EntityFactory;
+import io.github.RangoUnchained.Model.Systems.AnimationSystem;
 import io.github.RangoUnchained.Model.Systems.InputSystem;
+import io.github.RangoUnchained.Model.Systems.LifeTimeSystem;
 import io.github.RangoUnchained.Model.Systems.MovementSystem;
 import io.github.RangoUnchained.Model.Systems.PhysicsSystem;
 import io.github.RangoUnchained.Model.Systems.SimpleBodyFactory;
@@ -29,12 +31,16 @@ public class LevelController {
     private MovementSystem movementSystem;
     private PhysicsSystem physicsSystem;
     private InputSystem inputSystem;
+    private AnimationSystem animationSystem;
+    private LifeTimeSystem lifeTimeSystem;
     private LevelController () {
         entities = new ArrayList<>();
         movementSystem = new MovementSystem();
         world = new World(new Vector2(0f,-10f), true);
         physicsSystem = new PhysicsSystem(world);
         inputSystem = new InputSystem();
+        animationSystem = new AnimationSystem();
+        lifeTimeSystem = new LifeTimeSystem();
     }
 
     /* Hvordan skal vi legge til height og width. (Og sette det til spirte og body)
@@ -65,7 +71,32 @@ public class LevelController {
         physicsSystem.clearSystems();
         inputSystem.clearSystems();
         movementSystem.clearSystems();
+        animationSystem.clearSystems();
         entities.clear();
+    }
+
+    public void handleSpawnRequests() {
+        for (PhysicsSystem.SpawnRequest request : physicsSystem.getSpawnRequests()) {
+            BallEntity newBall = EntityFactory.createBallEntity(
+                request.x, request.y, request.radius, request.spritePath, physicsSystem.getWorld(),
+            request.timesPopped, request.velocity);
+
+            physicsSystem.addEntity(newBall);
+        }
+        physicsSystem.clearSpawnRequests();
+
+    }
+
+    public void removeEntities() {
+        for (Entity e : physicsSystem.getRemovalQueue()) {
+            entities.remove(e);
+
+            Body body = ((BodyComponent) e.getComponent(BodyComponent.class)).getBody();
+            if (body != null) {
+                world.destroyBody(body);
+            }
+        }
+        physicsSystem.clearRemovalQueue();
     }
 
     // Skal ta inn JSON etterhvert (tar inn info om hvilke entiteter vi vil ha på hvert level)
@@ -75,6 +106,7 @@ public class LevelController {
         PlayerEntity player = EntityFactory.createPlayerEntity(240f, 200f, "Rango/Rango.png", world);
         physicsSystem.addEntity(player);
         inputSystem.addEntity(player);
+        animationSystem.addEntity(player);
         movementSystem.addEntity(player);
         entities.add(player);
 
@@ -118,6 +150,9 @@ public class LevelController {
     public MovementSystem getMovementSystem() {
         return movementSystem;
     }
+    public AnimationSystem getAnimationSystem() {
+        return animationSystem;
+    }
 
     public PhysicsSystem getPhysicsSystem() {
         return physicsSystem;
@@ -129,5 +164,9 @@ public class LevelController {
 
     public World getWorld() {
         return world;
+    }
+
+    public LifeTimeSystem getLifeTimeSystem() {
+        return lifeTimeSystem;
     }
 }

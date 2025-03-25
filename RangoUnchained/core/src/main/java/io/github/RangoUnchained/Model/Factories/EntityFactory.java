@@ -150,7 +150,7 @@ public class EntityFactory {
 
         BodyDef bodyDef = new BodyDef();
         bodyDef.type = BodyDef.BodyType.KinematicBody;
-        bodyDef.position.set(physX, physY);
+        bodyDef.position.set(physX, physY + 32);
 
         BodyComponent bodyComponent = new BodyComponent(bodyDef);
         Body body = world.createBody(bodyComponent.getBodyDef());
@@ -162,14 +162,14 @@ public class EntityFactory {
 
         float scaledWidth = spriteWidth * 5;
         float scaledHeight = spriteHeight * 5;
-
+        System.out.println("sprite - w: " + scaledWidth + " : h: " + scaledHeight);
         // Set sprite size
         spriteComponent.getSprite().setSize(scaledWidth, scaledHeight);
 
         // Set sprite position in pixels, centered on the body
         spriteComponent.getSprite().setPosition(
             x - scaledWidth / 2,
-            y - scaledHeight / 2
+            (y - scaledHeight / 2) + 32
         );
 
         // Convert scaled dimensions to meters for physics shape

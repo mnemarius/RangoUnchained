@@ -66,7 +66,7 @@ public class EntityFactory {
     }
 
 
-    public static BallEntity createBallEntity(float x, float y, float radius, String spritePath, World world) {
+    public static BallEntity createBallEntity(float x, float y, float radius, String spritePath, World world, int timesPopped, Vector2 initialVelocity) {
         // Convert initial position to meters
         float physX = Constants.pixelsToMeters(x);
         float physY = Constants.pixelsToMeters(y);
@@ -88,6 +88,7 @@ public class EntityFactory {
 
         FixtureDef fixtureDef = new FixtureDef();
         Body body = world.createBody(bodyComponent.getBodyDef());
+        body.setLinearVelocity(initialVelocity);
         bodyComponent.setBody(body);
         body.setUserData(ball);
 
@@ -96,7 +97,7 @@ public class EntityFactory {
         fixtureDef.shape = circleShape;
         fixtureDef.density = 1f;
         fixtureDef.friction = 0.4f;
-        fixtureDef.restitution = 2;
+        fixtureDef.restitution = 1;
         body.createFixture(fixtureDef);
         circleShape.dispose();
 
@@ -143,45 +144,56 @@ public class EntityFactory {
 
 
     public static ProjectileEntity createProjectileEntity(float x, float y, String spritePath, World world) {
+        // Convert screen coordinates to physics (meter) coordinates
+        float physX = Constants.pixelsToMeters(x);
+        float physY = Constants.pixelsToMeters(y);
+
         BodyDef bodyDef = new BodyDef();
         bodyDef.type = BodyDef.BodyType.KinematicBody;
-        bodyDef.position.set(x * PIXELS_TO_METERS, y * PIXELS_TO_METERS); // Convert position to meters
-    
+        bodyDef.position.set(physX, physY);
+
         BodyComponent bodyComponent = new BodyComponent(bodyDef);
         Body body = world.createBody(bodyComponent.getBodyDef());
         bodyComponent.setBody(body);
-    
+
         SpriteComponent spriteComponent = new SpriteComponent(spritePath);
         float spriteWidth = spriteComponent.getSprite().getWidth();
         float spriteHeight = spriteComponent.getSprite().getHeight();
-    
+
         float scaledWidth = spriteWidth * 5;
         float scaledHeight = spriteHeight * 5;
-    
+
         // Set sprite size
         spriteComponent.getSprite().setSize(scaledWidth, scaledHeight);
-    
-        // Set sprite position so it's centered on the body
-        spriteComponent.getSprite().setPosition(x - scaledWidth / 2, y - scaledHeight / 2);
-        
+
+        // Set sprite position in pixels, centered on the body
+        spriteComponent.getSprite().setPosition(
+            x - scaledWidth / 2,
+            y - scaledHeight / 2
+        );
+
+        // Convert scaled dimensions to meters for physics shape
+        float physWidth = Constants.pixelsToMeters(scaledWidth);
+        float physHeight = Constants.pixelsToMeters(scaledHeight);
+
         PolygonShape shape = new PolygonShape();
-        shape.setAsBox((scaledWidth / 2) * PIXELS_TO_METERS, (scaledHeight / 2) * PIXELS_TO_METERS); // Convert size to meters
-    
+        shape.setAsBox(physWidth / 2, physHeight / 2);
+
         FixtureDef fixtureDef = new FixtureDef();
         fixtureDef.shape = shape;
         fixtureDef.friction = 0.4f;
-    
+
         body.createFixture(fixtureDef);
         shape.dispose();
-    
+
         // Attach sprite to entity
         ProjectileEntity projectileEntity = new ProjectileEntity(bodyComponent, spriteComponent, new LifeTimeComponent(45));
         body.setUserData(projectileEntity);
-    
+
         return projectileEntity;
     }
-    
-    
+
+
 
     // Flere public entity-metoder på samme format. Følg logical view
 }

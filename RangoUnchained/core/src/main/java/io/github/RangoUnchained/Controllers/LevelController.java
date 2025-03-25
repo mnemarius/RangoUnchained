@@ -110,7 +110,7 @@ public class LevelController {
         movementSystem.addEntity(player);
         entities.add(player);
 
-        BallEntity ball = EntityFactory.createBallEntity(240f, 400f, 10f, "Balls/Big ball.png", world);
+        BallEntity ball = EntityFactory.createBallEntity(240f, 400f, 10f, "Balls/Big ball.png", world, 0, new Vector2());
         physicsSystem.addEntity(ball);
         entities.add(ball);
 

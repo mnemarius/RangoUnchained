@@ -13,6 +13,7 @@ import io.github.RangoUnchained.Model.Components.StatComponent;
 import io.github.RangoUnchained.Model.Entities.BallEntity;
 import io.github.RangoUnchained.Model.Entities.Entity;
 import io.github.RangoUnchained.Model.Factories.EntityFactory;
+import io.github.RangoUnchained.Views.Utils.Constants;
 
 public class MovementSystem implements Systems {
 
@@ -30,7 +31,7 @@ public class MovementSystem implements Systems {
             if (inputComponent.isShoot()) {
                 bodyComponent.getBody().setLinearVelocity(0,  bodyComponent.getBody().getLinearVelocity().y);
                 spriteComponent.getSprite().setPosition(body.getPosition().x, body.getPosition().y);
-                LevelController.getInstance().getEntities().add(EntityFactory.createProjectileEntity(body.getPosition().x+7, body.getPosition().y + 160
+                LevelController.getInstance().getEntities().add(EntityFactory.createProjectileEntity(Constants.metersToPixels(body.getPosition().x)+7, Constants.metersToPixels(body.getPosition().y) + 160
                 , "tongue/3.png",LevelController.getInstance().getWorld()));
                 inputComponent.setShoot(false);
                 System.out.println("SPACE");

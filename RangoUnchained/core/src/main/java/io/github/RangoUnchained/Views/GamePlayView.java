@@ -6,6 +6,8 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.Touchpad;
@@ -31,7 +33,6 @@ public class GamePlayView extends BaseScreen {
 //    }
     public GamePlayView() {
         super(GameController.getInstance());
-        box2DDebugRenderer = new Box2DDebugRenderer();
         controller = LevelController.getInstance();
         controller.initializeSystems();
         controller.initializeWorld();
@@ -69,9 +70,6 @@ public class GamePlayView extends BaseScreen {
         // Update sprite positions
         controller.getPhysicsSystem().updatePhysics();
 
-        // Render debug lines
-        renderer.render(controller.getWorld(), camera.combined);
-
         // Render sprites
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
@@ -80,8 +78,7 @@ public class GamePlayView extends BaseScreen {
             batch.draw(sprite, sprite.getX(), sprite.getY(), sprite.getWidth(), sprite.getHeight());
         }
 
-        box2DDebugRenderer.render(controller.getWorld(), camera.combined);
-        debugRenderer.render(controller.getWorld(), camera.combined);
+        renderer.render(controller.getWorld(), camera.combined);
 
         batch.end();
     }
@@ -97,7 +94,7 @@ public class GamePlayView extends BaseScreen {
         createJoystick();
     }
 
-    private Table createTable(Button button){
+    private Table createTable(TextButton button){
         Table table = new Table();
         table.setFillParent(true);
         table.add(button);

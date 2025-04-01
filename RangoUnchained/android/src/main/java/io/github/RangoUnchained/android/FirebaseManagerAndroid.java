@@ -6,6 +6,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import io.github.RangoUnchained.Model.Firebase.FirebaseManager;
 
@@ -37,6 +38,26 @@ public class FirebaseManagerAndroid implements FirebaseManager {
 
     @Override
     public void updateScore(Integer score) {
+
+    }
+
+    @Override
+    public void retrieveData() {
+
+    }
+
+    @Override
+    public void updateData(String id, Map<String, Object> updates) {
+
+    }
+
+    @Override
+    public void deleteData(String path) {
+
+    }
+
+    @Override
+    public void listenForUpdates(String id, ValueEventListener listener) {
 
     }
 }

@@ -5,7 +5,7 @@ import java.util.List;
 
 import io.github.RangoUnchained.Model.Firebase.FirebaseManager;
 
-public class DummyFirebaseManager implements FirebaseManager {
+public abstract class DummyFirebaseManager implements FirebaseManager {
     @Override
     public void loadScores(Callback callback) {
         // Simulate some fake data for testing
@@ -21,6 +21,11 @@ public class DummyFirebaseManager implements FirebaseManager {
 
     @Override
     public void updateScore(Integer score) {
+
+    }
+
+
+    public void retrieveData(){
 
     }
 }

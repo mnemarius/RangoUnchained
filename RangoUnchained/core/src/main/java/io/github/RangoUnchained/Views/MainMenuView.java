@@ -32,7 +32,8 @@ public class MainMenuView extends BaseScreen {
         table.row();
 
         // Add buttons
-        table.add(ButtonFactory.createButton("Game Level Selection", 300, 60, getSkin(), game,  () -> game.setView(new SelectLevelView()))).center().padBottom(20);
+        table.add(ButtonFactory.createButton("Single player", 300, 60, getSkin(), game,  () -> game.setView(new SelectLevelView()))).center().padBottom(20);
+        table.add(ButtonFactory.createButton("Multiplayer", 300, 60, getSkin(), game,  () -> game.setView(new GameLobbyView()))).center().padBottom(20);
         table.row();
         table.add(ButtonFactory.createButton("Scoreboard", 300, 60, getSkin(), game,() -> game.setView(new ScoreboardView()))).center();
 

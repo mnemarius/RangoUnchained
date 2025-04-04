@@ -3,6 +3,8 @@ package io.github.RangoUnchained.lwjgl3;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 
+import java.util.Map;
+
 import io.github.RangoUnchained.Controllers.GameController;
 import io.github.RangoUnchained.Model.Firebase.DummyFirebaseManager;
 
@@ -16,7 +18,17 @@ public class Lwjgl3Launcher {
 
     private static Lwjgl3Application createApplication() {
         // Platform specific FirebaseManager implementation
-        DummyFirebaseManager firebaseManager = new DummyFirebaseManager();
+        DummyFirebaseManager firebaseManager = new DummyFirebaseManager() {
+            @Override
+            public void updateData(String id, Map<String, Object> updates) {
+
+            }
+
+            @Override
+            public void deleteData(String path) {
+
+            }
+        };
         GameController.getInstance().setFirebaseManager(firebaseManager);
         return new Lwjgl3Application(GameController.getInstance(), getDefaultConfiguration());
     }

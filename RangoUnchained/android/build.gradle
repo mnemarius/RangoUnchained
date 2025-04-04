@@ -83,6 +83,7 @@ dependencies {
   implementation "com.badlogicgames.gdx:gdx-backend-android:$gdxVersion"
   implementation "com.badlogicgames.gdx:gdx-box2d:$gdxVersion"
   implementation project(':core')
+  implementation 'com.google.firebase:firebase-database:21.0.0'
   coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
 
   // gdx-platform natives for multiple ABIs
@@ -98,8 +99,9 @@ dependencies {
   natives "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-x86_64"
 
   // Dependencies for Firebase
-  implementation platform('com.google.firebase:firebase-bom:33.11.0')
+  implementation platform("com.google.firebase:firebase-bom:33.12.0")
   implementation("com.google.firebase:firebase-auth")
+  implementation ("com.google.android.gms:play-services-auth")
   implementation("com.google.firebase:firebase-firestore")
 }
 

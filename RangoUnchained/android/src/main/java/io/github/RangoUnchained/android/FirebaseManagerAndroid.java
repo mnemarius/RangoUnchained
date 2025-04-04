@@ -1,8 +1,17 @@
 package io.github.RangoUnchained.android;
 
+import android.util.Log;
+
 import com.badlogic.gdx.Gdx;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.annotations.Nullable;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.EventListener;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.FirebaseApp;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.firestore.FirebaseFirestoreException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,8 +20,16 @@ import java.util.Map;
 import io.github.RangoUnchained.Model.Firebase.FirebaseManager;
 
 public class FirebaseManagerAndroid implements FirebaseManager {
-
+    private static final String TAG = "realTimeDB";
     FirebaseFirestore db = FirebaseFirestore.getInstance();
+    FirebaseDatabase realTimeDB = FirebaseDatabase.getInstance();
+    DatabaseReference myRef = realTimeDB.getReference();
+
+    public FirebaseManagerAndroid () {
+        db = FirebaseFirestore.getInstance();
+        realTimeDB = FirebaseDatabase.getInstance();
+        myRef = realTimeDB.getReference();
+    }
 
     @Override
     public void loadScores(FirebaseManager.Callback callback) {
@@ -38,12 +55,11 @@ public class FirebaseManagerAndroid implements FirebaseManager {
 
     @Override
     public void updateScore(Integer score) {
-
     }
 
     @Override
     public void retrieveData() {
-
+        myRef.setValue("Hello, Firebase!");
     }
 
     @Override
@@ -56,8 +72,8 @@ public class FirebaseManagerAndroid implements FirebaseManager {
 
     }
 
-    @Override
-    public void listenForUpdates(String id, ValueEventListener listener) {
-
-    }
+//    @Override
+//    public void listenForUpdates(String id, ValueEventListener listener) {
+//
+//    }
 }

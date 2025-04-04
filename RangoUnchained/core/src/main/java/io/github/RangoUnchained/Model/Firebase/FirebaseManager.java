@@ -3,6 +3,7 @@ package io.github.RangoUnchained.Model.Firebase;
 import java.util.List;
 import java.util.Map;
 
+
 public interface FirebaseManager {
     interface Callback {
         void onSuccess(List<Integer> scores);
@@ -14,5 +15,5 @@ public interface FirebaseManager {
     void retrieveData();
     void updateData(String id, Map<String, Object>  updates);
     void deleteData(String path);
-    void listenForUpdates(String id, ValueEventListener listener);
+//    void listenForUpdates(String id, ValueEventListener listener);
 }

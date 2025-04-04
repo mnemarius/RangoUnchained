@@ -12,7 +12,7 @@ public class SpriteComponent implements Component {
 
     public SpriteComponent(String path) {
         texture = new Texture(Gdx.files.internal(path));
-        
+
 
 
         sprite = new Sprite(texture);
@@ -24,8 +24,8 @@ public class SpriteComponent implements Component {
         texture = new Texture(Gdx.files.internal(path));
         texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
 
-        
-        sprite = new Sprite(texture);
+
+    sprite = new Sprite(texture);
         sprite.setColor(Color.WHITE);
         sprite.setSize(width, height);
         sprite.setOrigin(sprite.getWidth() / 2, sprite.getHeight() / 2);

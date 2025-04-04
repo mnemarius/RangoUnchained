@@ -57,7 +57,7 @@ public class GamePlayView extends BaseScreen {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
         camera.update();
         viewport.apply();
-        
+
         drawGame();
 
         if (!pauseMenu.isPaused()) {
@@ -134,7 +134,7 @@ public class GamePlayView extends BaseScreen {
             timeLabel.setText(String.format("%.1f s", time));
         }
 
-        
+
 
         Label tutorialLabel = stage.getRoot().findActor("tutorialLabel");
         if (tutorialLabel != null) {
@@ -145,7 +145,7 @@ public class GamePlayView extends BaseScreen {
         }
     }
 
-    
+
 
     private void updatePowerupUI() {
         ArrayList<Integer> powerupList = LevelController.getInstance().getPlayerActivePowerup();
@@ -161,32 +161,28 @@ public class GamePlayView extends BaseScreen {
         powerups.top().right().padTop(10).padLeft(42);
         powerups.setFillParent(true);
 
-        // Load texture (with crisp pixel look)
-        Texture heartTexture = new Texture(Gdx.files.internal("UI/pixel_heart.png"));
-        heartTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
-
         float size = 32f;
 
         for (int powerup : powerupList) {
             Image powerupImage = null;
             if (powerup == PowerUpComponent.SPEED) {
-                powerupImage = new Image(new Texture(Gdx.files.internal("Powerup/speed.png")));
+                powerupImage = new Image(new Texture(Gdx.files.internal("Powerup/Speed.png")));
                 powerups.add(powerupImage).size(size, size).padRight(5);
 
                 } else if (powerup == PowerUpComponent.SHIELD) {
-                powerupImage = new Image(new Texture(Gdx.files.internal("Powerup/shield.png")));
+                powerupImage = new Image(new Texture(Gdx.files.internal("Powerup/Shield.png")));
                 powerups.add(powerupImage).size(size, size).padRight(5);
                 } else if (powerup == PowerUpComponent.BALLSIZE) {
-                powerupImage = new Image(new Texture(Gdx.files.internal("Powerup/speed.png")));
+                powerupImage = new Image(new Texture(Gdx.files.internal("Powerup/Speed.png")));
                 powerups.add(powerupImage).size(size, size).padRight(5);
                 } else if (powerup == PowerUpComponent.BALLBOUNCE) {
-                powerupImage = new Image(new Texture(Gdx.files.internal("Powerup/speed.png")));
+                powerupImage = new Image(new Texture(Gdx.files.internal("Powerup/Speed.png")));
                 powerups.add(powerupImage).size(size, size).padRight(5);
                 }
         }
 
         stage.addActor(powerups);
-        
+
     }
 
     private void updateHeartsUI() {
@@ -203,7 +199,7 @@ public class GamePlayView extends BaseScreen {
         heartTable.setFillParent(true);
 
         // Load texture (with crisp pixel look)
-        Texture heartTexture = new Texture(Gdx.files.internal("UI/pixel_heart.png"));
+        Texture heartTexture = new Texture(Gdx.files.internal("UI/Pixel_heart.png"));
         heartTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 
         float heartSize = 24f;

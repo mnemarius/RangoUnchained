@@ -36,43 +36,45 @@ public class GameLevel {
     public void loadLevel(int number) {
         levelNumber = number;
         GameFileHandler.getInstance().setLevelNumber(number);
-        LevelData levelData;
 
-        if (GameFileHandler.getInstance().makeLevelData("levels/checkpoint.json") != null) {
-            levelData = GameFileHandler.getInstance().makeLevelData("levels/checkpoint.json");
-        } else {
-            levelData = GameFileHandler.getInstance().makeLevelData("levels/checkpointBackup.json");
+        LevelData levelData = GameFileHandler.getInstance().readLevelDataFromLocal("levels/checkpoint.json");
+
+        if (levelData == null) {
+            levelData = GameFileHandler.getInstance().readLevelDataFromLocal("levels/checkpointBackup.json");
         }
 
         if (levelData == null) {
             levelData = new GameLevel.LevelData();
             levelData.metaData = new LevelData.MetaData();
-        }
-
-        entitiesData = levelData.entitiesData;
-
-        // If the game was not in progress or the chosen level is not the level that crashed
-        // the game, load the correct level.json
-        System.out.println("LEVELPROGRESS: " + levelData.metaData.progress + " | LEVELNUMBER METADATA " + levelData.metaData.levelnr + " | chosen levelnumber : " + number);
-        if (levelData.metaData.progress == 0 || levelData.metaData.levelnr != number) {
-            levelData = GameFileHandler.getInstance().makeLevelData("levels/level" + number + ".json");
-            entitiesData = levelData.entitiesData;
-        }
-
-        if (levelData.entitiesData == null) {
-            Gdx.app.log("JSON_Error", "No entitiesData found in JSON file.");
             levelData.entitiesData = new ArrayList<>();
         }
 
-        Gdx.app.log("JSON_testing", "levelName: " + levelData.metaData.number);
-        if (levelData.metaData.number == 0) {
-            levelData = GameFileHandler.getInstance().makeLevelData("levels/level" + number + ".json");
-            entitiesData = levelData.entitiesData;
+        if (levelData.entitiesData == null) {
+            levelData.entitiesData = new ArrayList<>();
         }
-        
+        if (levelData.metaData == null) {
+            levelData.metaData = new LevelData.MetaData();
+        }
+
+        System.out.println("LEVELPROGRESS: " + levelData.metaData.progress + " | LEVELNUMBER METADATA " + levelData.metaData.levelnr + " | chosen levelnumber : " + number);
+
+        if (levelData.metaData.progress == 0 || levelData.metaData.levelnr != number) {
+            LevelData fallbackData = GameFileHandler.getInstance().readLevelDataFromAssets("levels/level" + number + ".json");
+            if (fallbackData != null) {
+                levelData = fallbackData;
+            }
+            if (levelData.entitiesData == null) {
+                levelData.entitiesData = new ArrayList<>();
+            }
+        }
+
+        this.entitiesData = levelData.entitiesData;
+
+        Gdx.app.log("JSON_testing", "levelName: " + levelData.metaData.number);
+
         scoreManager.setScore(levelData.metaData.score);
         timer.setTime(levelData.metaData.time);
-        spawn(levelData.entitiesData,levelData.metaData.number);
+        spawn(levelData.entitiesData, levelData.metaData.number);
     }
 
     public void checkpoint(float delta){

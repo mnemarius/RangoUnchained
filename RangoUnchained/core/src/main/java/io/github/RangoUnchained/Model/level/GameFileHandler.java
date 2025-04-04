@@ -14,8 +14,7 @@ public class GameFileHandler {
 
     private int levelNumber;
 
-    private GameFileHandler() {
-    }
+    private GameFileHandler() {}
 
     public static GameFileHandler getInstance() {
         if (fileHandler == null) {
@@ -28,54 +27,80 @@ public class GameFileHandler {
         this.levelNumber = levelNumber;
     }
 
-    public GameLevel.LevelData makeLevelData(String path) {
+    /**
+     * Reads level data from a file in the internal (read-only) assets directory.
+     * Used for loading predefined levels like level1.json.
+     */
+    public GameLevel.LevelData readLevelDataFromAssets(String path) {
         try {
             Json json = new Json();
             json.setOutputType(JsonWriter.OutputType.json);
-            FileHandle mainFile = Gdx.files.local(path);
+            FileHandle file = Gdx.files.internal(path);
 
-            GameLevel.LevelData levelData = json.fromJson(GameLevel.LevelData.class, mainFile.readString());
+            GameLevel.LevelData levelData = json.fromJson(GameLevel.LevelData.class, file.readString());
 
-            if (levelData == null) {
-                return new GameLevel.LevelData();
-            }
-
+            if (levelData == null) return new GameLevel.LevelData();
             return levelData;
 
         } catch (Exception e) {
+            Gdx.app.error("FILE_HANDLER", "Failed to read internal level file: " + path, e);
             return null;
         }
-
     }
 
-    public void writeLevelDataToLocalFile(GameLevel.LevelData levelData, String path) {
-        Json json = new Json();
-        json.setOutputType(JsonWriter.OutputType.json);
-        FileHandle file = Gdx.files.local(path);
+    /**
+     * Reads checkpoint or other modifiable level data from local storage.
+     */
+    public GameLevel.LevelData readLevelDataFromLocal(String path) {
+        try {
+            Json json = new Json();
+            json.setOutputType(JsonWriter.OutputType.json);
+            FileHandle file = Gdx.files.local(path);
 
-        levelData.metaData.levelnr = levelNumber;
+            if (!file.exists()) return null;
 
-        file.writeString(json.prettyPrint(levelData), false);
-    }
+            GameLevel.LevelData levelData = json.fromJson(GameLevel.LevelData.class, file.readString());
 
-    public void resetCheckpointFile() {
-        GameLevel.LevelData levelData;
-        try{
-            levelData = GameFileHandler.getInstance().makeLevelData("levels/checkpoint.json");
-           
-        } catch (Exception e){
-            levelData = new LevelData();
-           
+            if (levelData == null) return new GameLevel.LevelData();
+            return levelData;
+
+        } catch (Exception e) {
+            Gdx.app.error("FILE_HANDLER", "Failed to read local file: " + path, e);
+            return null;
         }
-        if (levelData == null){levelData = new LevelData();}
+    }
+
+    /**
+     * Writes level data (typically checkpoint or save file) to local storage.
+     */
+    public void writeLevelDataToLocalFile(GameLevel.LevelData levelData, String path) {
+        try {
+            Json json = new Json();
+            json.setOutputType(JsonWriter.OutputType.json);
+            FileHandle file = Gdx.files.local(path);
+
+            if (levelData.metaData == null) {
+                levelData.metaData = new MetaData();
+            }
+
+            levelData.metaData.levelnr = levelNumber;
+
+            file.writeString(json.prettyPrint(levelData), false);
+        } catch (Exception e) {
+            Gdx.app.error("FILE_HANDLER", "Failed to write local file: " + path, e);
+        }
+    }
+
+    /**
+     * Resets the checkpoint file to default (e.g., when player exits or starts new game).
+     */
+    public void resetCheckpointFile() {
+        GameLevel.LevelData levelData = new GameLevel.LevelData();
         levelData.metaData = new MetaData();
         levelData.metaData.progress = 0;
         levelData.metaData.levelnr = levelNumber;
-        // Reset progress to 0 for user ended game.
-        
 
-        // Write reset data to checkpoint
-        GameFileHandler.getInstance().writeLevelDataToLocalFile(levelData, "levels/checkpoint.json");
-        GameFileHandler.getInstance().writeLevelDataToLocalFile(levelData, "levels/checkpointBackup.json");
+        writeLevelDataToLocalFile(levelData, "levels/checkpoint.json");
+        writeLevelDataToLocalFile(levelData, "levels/checkpointBackup.json");
     }
 }

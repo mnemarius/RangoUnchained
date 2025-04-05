@@ -131,7 +131,6 @@ public class CheckpointHandler {
     public static EntityData makePlayerEntity(Entity entity) {
         EntityData entityData = new EntityData();
         // Fetch needed components
-        BodyComponent body = (BodyComponent) entity.getComponent(BodyComponent.class);
         SpriteComponent sprite = (SpriteComponent) entity.getComponent(SpriteComponent.class);
         HealthComponent health = (HealthComponent) entity.getComponent(HealthComponent.class);
 

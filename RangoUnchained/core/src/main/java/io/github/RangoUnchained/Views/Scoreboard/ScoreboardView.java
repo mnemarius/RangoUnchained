@@ -1,4 +1,4 @@
-package io.github.RangoUnchained.Views;
+package io.github.RangoUnchained.Views.Scoreboard;
 
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
@@ -8,8 +8,9 @@ import java.util.List;
 import io.github.RangoUnchained.Controllers.GameController;
 import io.github.RangoUnchained.Model.Firebase.FirebaseManager;
 import io.github.RangoUnchained.Model.Firebase.ScoreInfo;
+import io.github.RangoUnchained.Views.Factories.ButtonFactory;
+import io.github.RangoUnchained.Views.Menus.MainMenuView;
 import io.github.RangoUnchained.Views.Utils.BaseScreen;
-import io.github.RangoUnchained.Views.Utils.ButtonFactory;
 
 public class ScoreboardView extends BaseScreen {
     public ScoreboardView() {

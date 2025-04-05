@@ -111,25 +111,6 @@ public class GameLevel {
         return this.timer;
     }
 
-
-    /**
-     * Removes all entities from the level.
-     */
-    public void clear() {
-        entities.clear();
-        //TODO more logic? disposing?
-    }
-
-    /**
-     * Adds a new entity to the level.
-     *
-     * @param entity The entity to add.
-     * @return {@code true} if the entity was successfully added.
-     */
-    public boolean addEntity(Entity entity) {
-        return entities.add(entity);
-    }
-
     /**
      * Retrieves the list of entities currently in the level.
      *
@@ -176,13 +157,7 @@ public class GameLevel {
         }
     }
 
-
-    public void addEntities(ArrayList<Entity> spawningEntities) {
-        entities.addAll(spawningEntities);
-    }
-
     public void removeEntities(ArrayList<Entity> removalEntities) {
-
         for (Entity e : removalEntities){
 
             if (e.getComponent(BodyComponent.class)!= null){
@@ -192,7 +167,6 @@ public class GameLevel {
                 }
             }
         }
-
         entities.removeAll(removalEntities);
     }
 

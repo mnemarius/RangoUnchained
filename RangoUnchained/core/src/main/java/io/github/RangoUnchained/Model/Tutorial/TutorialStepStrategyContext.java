@@ -1,7 +1,5 @@
 package io.github.RangoUnchained.Model.Tutorial;
 
-import io.github.RangoUnchained.Model.Components.InputComponent;
-
 /**
  * Context for a tutorial step strategy, holding game state needed for evaluation.
  * Currently includes the input component; extend this class with additional fields if necessary.

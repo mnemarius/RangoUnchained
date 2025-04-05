@@ -1,12 +1,14 @@
-package io.github.RangoUnchained.Views;
+package io.github.RangoUnchained.Views.Menus;
 
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 
 import io.github.RangoUnchained.Controllers.GameController;
-import io.github.RangoUnchained.Model.Firebase.UserInfo;
+import io.github.RangoUnchained.Views.Factories.ButtonFactory;
+import io.github.RangoUnchained.Views.Scoreboard.ScoreboardView;
+import io.github.RangoUnchained.Views.UserView.CreateUsernameView;
+import io.github.RangoUnchained.Views.UserView.LoginView;
 import io.github.RangoUnchained.Views.Utils.BaseScreen;
-import io.github.RangoUnchained.Views.Utils.ButtonFactory;
 
 public class MainMenuView extends BaseScreen {
 

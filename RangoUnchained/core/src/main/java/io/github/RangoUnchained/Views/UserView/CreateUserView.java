@@ -1,4 +1,4 @@
-package io.github.RangoUnchained.Views;
+package io.github.RangoUnchained.Views.UserView;
 
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -8,8 +8,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import io.github.RangoUnchained.Controllers.GameController;
 import io.github.RangoUnchained.Model.Firebase.FirebaseManager;
 import io.github.RangoUnchained.Model.Firebase.UserInfo;
+import io.github.RangoUnchained.Views.Factories.ButtonFactory;
+import io.github.RangoUnchained.Views.Menus.MainMenuView;
 import io.github.RangoUnchained.Views.Utils.BaseScreen;
-import io.github.RangoUnchained.Views.Utils.ButtonFactory;
 
 public class CreateUserView extends BaseScreen {
 

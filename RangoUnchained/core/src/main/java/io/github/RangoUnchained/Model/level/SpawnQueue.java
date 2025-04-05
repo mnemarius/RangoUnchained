@@ -19,15 +19,12 @@ public class SpawnQueue {
     }
 
     public void addSpawnRequest(float xPos, float yPos, int width, int width2, String name, Vector2 velocity, World world) {
-        //method for adding new entities using factory - TODO should be generalised
-        
-            GameLevel.LevelData.EntityData data = new EntityData();
-            data.name = name;
-            data.position = new Position();
-            data.position.x = xPos;
-            data.position.y = yPos;
-            data.velocity = velocity;
-
-            spawningEntities.add(data);
+        GameLevel.LevelData.EntityData data = new EntityData();
+        data.name = name;
+        data.position = new Position();
+        data.position.x = xPos;
+        data.position.y = yPos;
+        data.velocity = velocity;
+        spawningEntities.add(data);
     }
 }

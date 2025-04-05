@@ -1,4 +1,4 @@
-package io.github.RangoUnchained.Views.Utils;
+package io.github.RangoUnchained.Views.Factories;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;

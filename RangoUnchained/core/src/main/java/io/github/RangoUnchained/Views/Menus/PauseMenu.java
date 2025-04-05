@@ -1,4 +1,4 @@
-package io.github.RangoUnchained.Views;
+package io.github.RangoUnchained.Views.Menus;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -7,9 +7,10 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import io.github.RangoUnchained.Controllers.GameController;
 import io.github.RangoUnchained.Controllers.LevelController;
 import io.github.RangoUnchained.Model.level.GameFileHandler;
-import io.github.RangoUnchained.Model.level.GameLevel;
+import io.github.RangoUnchained.Views.Factories.ButtonFactory;
+import io.github.RangoUnchained.Views.GameOver.GameOverView;
+import io.github.RangoUnchained.Views.Gameplay.GamePlayView;
 import io.github.RangoUnchained.Views.Utils.BaseScreen;
-import io.github.RangoUnchained.Views.Utils.ButtonFactory;
 import io.github.RangoUnchained.Views.Utils.Constants;
 
 public class PauseMenu extends Stage {

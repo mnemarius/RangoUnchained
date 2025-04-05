@@ -47,27 +47,14 @@ public class LevelController {
         levelController = null;
     }
 
-    /** clear systems (TODO) */
-    public void clearSystems() {
-        level.clear();
-    }
-
-    /** should be handled differently */
-
-    /** adds entity to level */
-    public void addEntity(Entity e) {
-        level.addEntity(e);
-    }
 
     public void handleRemovalRequests(Entity entity) {
        removalQueue.addRemovalRequest(entity);
     }
 
     public void handleSpawnRequests(float xPos ,float yPos,int width, int height, String name, Vector2 velocity) {
-
-            spawnQueue.addSpawnRequest(xPos, yPos, width, width, name, velocity, getWorld());
+        spawnQueue.addSpawnRequest(xPos, yPos, width, width, name, velocity, getWorld());
     }
-
 
     public void excecuteSpawnQueue() {
         level.spawn(spawnQueue.retrieveSpawningEntities(),1);
@@ -77,8 +64,6 @@ public class LevelController {
         level.removeEntities(removalQueue.getRemovalEntities(getWorld()));
     }
 
-    // Skal ta inn JSON etterhvert (tar inn info om hvilke entiteter vi vil ha på hvert level)
-    // Initializes systems with entities
     public void initializeSystems(int levelNumber) {
         this.systemManager = new SystemManager();
         this.level = new GameLevel(levelNumber);

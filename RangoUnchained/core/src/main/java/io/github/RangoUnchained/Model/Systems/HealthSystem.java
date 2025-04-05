@@ -27,7 +27,6 @@ public class HealthSystem implements System, ContactStrategy{
 
     private void kill(Entity entity) {
         LevelController.getInstance().handleRemovalRequests(entity);
-        //some other logic TODO
     }
 
     @Override

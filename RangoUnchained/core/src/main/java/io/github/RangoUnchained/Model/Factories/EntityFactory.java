@@ -8,8 +8,6 @@ import io.github.RangoUnchained.Model.Components.InputComponent;
 import io.github.RangoUnchained.Model.Components.LifeTimeComponent;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
@@ -75,10 +73,8 @@ public class EntityFactory {
         else if (name.startsWith("Background")) {
             return createBackground();
         } else if (name.startsWith("SpeedPowerUp")) {
-            //TODO: change sprite to actual sprite
             return createPowerUp(x, y, "Powerup/Speed.png", world, 0,velocity);
         } else if (name.startsWith("ShieldPowerUp")) {
-            //TODO: change sprite to actual sprite
             return createPowerUp(x, y, "Powerup/Shield.png", world, 1,velocity);
         }else if (name.startsWith("sizePowerUp")) {
             //TODO: change sprite to actual sprite
@@ -171,9 +167,8 @@ public class EntityFactory {
 
         SpriteComponent sprite = new SpriteComponent("Balls/"+spriteName+".png",radius,radius);
 
-        float width = (float)(sprite.getSprite().getWidth() / Constants.PPM);
-        float height = (float)(sprite.getSprite().getHeight() / Constants.PPM);
-        BodyComponent body = createBody(world, x, y, BodyDef.BodyType.DynamicBody, createCircleFixture(width/2,CATEGORY_BALL,MASK_BALL),false);
+        radius = (float)(sprite.getSprite().getWidth() / Constants.PPM);
+        BodyComponent body = createBody(world, x, y, BodyDef.BodyType.DynamicBody, createCircleFixture(radius/2,CATEGORY_BALL,MASK_BALL),false);
         body.getBody().setLinearVelocity(velocity);
         body.getBody().setAngularDamping(0f);
 
@@ -206,9 +201,6 @@ public class EntityFactory {
         float height = 0;
         int x = 0;
         int y = 0;
-
-        float pxl = 1.9f;
-
 
         if (name.endsWith("Left") || name.endsWith("Right")){
             if (name.endsWith("Right")){

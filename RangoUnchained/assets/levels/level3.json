@@ -1,10 +1,6 @@
 {
     "metaData": {
-      "levelnr": 3,
-      "theme": "Desert Oasis",
-      "completed": false,
-      "multiplayer": false,
-      "progress": 0
+      "levelnr": 3
     },
     "entitiesData": [
       {
@@ -19,7 +15,7 @@
         }
       },
       {
-        "name": "Ball: Armedillo Big",
+        "name": "Ball: Armedillo Medium",
         "position": {
           "x": 300,
           "y": 400

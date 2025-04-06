@@ -31,7 +31,6 @@ public class GamePlayView extends BaseScreen {
         controller = LevelController.getInstance();
         controller.initializeSystems(levelNumber);
         pauseMenu = new PauseMenu(game, levelNumber);
-        Gdx.app.log("GamePlayView: " + levelNumber, "load");
         box2DDebugRenderer = new Box2DDebugRenderer();
     }
 

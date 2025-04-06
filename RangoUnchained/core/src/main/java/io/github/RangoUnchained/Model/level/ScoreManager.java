@@ -36,6 +36,4 @@ public class ScoreManager implements ContactStrategy{
         this::handleBallProjectileCollision, // For beginContact
         null);
     }
-
-
 }

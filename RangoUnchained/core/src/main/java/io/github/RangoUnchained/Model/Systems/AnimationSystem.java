@@ -32,20 +32,20 @@ public class AnimationSystem implements System{
         // Check input and update animation state
         if (input.isLeft()) {
             animationComponent.setPlayerState("LEFT");
-            Gdx.app.log("Animation", "Left");
+          
         }
         else if (input.isRight()) {
             animationComponent.setPlayerState("RIGHT");
-            Gdx.app.log("Animation", "right");
+            
 
         }
         else if (input.isShoot()) {
             animationComponent.setPlayerState("SHOOTING");
-            Gdx.app.log("Animation", "shoot");
+          
 
         }  else {
             animationComponent.setPlayerState("IDLE");
-            Gdx.app.log("Animation", "idle");
+           
 
         }
 

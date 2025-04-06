@@ -9,6 +9,7 @@ import io.github.RangoUnchained.Controllers.LevelController;
 import io.github.RangoUnchained.Model.Components.BodyComponent;
 import io.github.RangoUnchained.Model.Entities.Entity;
 import io.github.RangoUnchained.Model.Factories.EntityFactory;
+import io.github.RangoUnchained.Model.Factories.EntityFactory2;
 import io.github.RangoUnchained.Model.level.GameLevel.LevelData.EntityData;
 
 /**
@@ -129,10 +130,13 @@ public class GameLevel {
          * Represents entity data used for JSON deserialization.
          */
         public static class EntityData {
+        
             public String name;
             public Position position;
             public int health;
             public Vector2 velocity;
+            public Dimension dimension;
+            public Type type;
 
             /**
              * Represents a 2D position with x and y coordinates.
@@ -140,6 +144,17 @@ public class GameLevel {
             public static class Position {
                 public float x;
                 public float y;
+            }
+
+            public static class Dimension {
+                public float width;
+                public float height;
+            }
+
+            public static class Type{
+                public String type;
+                public int size;
+                public String subType; // For specific categorization, e.g., specific powerup type
             }
         }
 
@@ -174,8 +189,11 @@ public class GameLevel {
         for (EntityData data: spawningEntities){
             Gdx.app.log("JSON_testing", "Name: " + data.name);
             Gdx.app.log("JSON_testing", "Position: (" + data.position.x + ", " + data.position.y + ")");
+            LevelData levelData = new LevelData();
+            levelData.metaData = new LevelData.MetaData();
+            levelData.metaData.levelnr = levelNumber;
             Vector2 velocity = data.velocity == null ? new Vector2() : data.velocity;
-            Entity entity = EntityFactory.createEntity(data.position.x, data.position.y, data.name, LevelController.getInstance().getWorld(),velocity, data.health, levelNumber);
+            Entity entity = EntityFactory2.create(data,levelData);
             if (entity != null){
                 entities.add(entity);
             }

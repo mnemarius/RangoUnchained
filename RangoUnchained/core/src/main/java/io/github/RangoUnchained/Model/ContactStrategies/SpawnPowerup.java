@@ -9,6 +9,9 @@ import io.github.RangoUnchained.Model.Entities.BallEntity;
 import io.github.RangoUnchained.Model.Entities.ProjectileEntity;
 import io.github.RangoUnchained.Model.Systems.ContactSystem;
 import io.github.RangoUnchained.Model.Systems.ContactSystem.CollisionEvent;
+import io.github.RangoUnchained.Model.level.GameLevel.LevelData.EntityData;
+import io.github.RangoUnchained.Model.level.GameLevel.LevelData.EntityData.Position;
+import io.github.RangoUnchained.Model.level.GameLevel.LevelData.EntityData.Type;
 
 public class SpawnPowerup implements ContactStrategy{
 
@@ -34,9 +37,8 @@ public class SpawnPowerup implements ContactStrategy{
 
         SpriteComponent spriteComponent = (SpriteComponent) ball.getComponent(SpriteComponent.class);
 
-
-        if (Math.random() < 0.08) { // 20% chance to spawn a powerup
-            String[] powerupTypes = {"ShieldPowerUp", "SpeedPowerUp", "ShieldPowerUp"};
+        if (Math.random() < 0.98) { // 20% chance to spawn a powerup
+            String[] powerupTypes = {"Shield", "Speed"};
             String powerupName = powerupTypes[(int) (Math.random() * powerupTypes.length)];
 
             float powerupX = spriteComponent.getSprite().getX() + spriteComponent.getSprite().getWidth() / 2;
@@ -44,9 +46,19 @@ public class SpawnPowerup implements ContactStrategy{
             float randomVelocityX = (float) (Math.random() * 8 - 4); // Random X velocity between -4 and 4
             float randomVelocityY = (float) (Math.random() * 3 + 3); // Random Y velocity between 3 and 8
 
-            LevelController.getInstance().handleSpawnRequests(
-            powerupX, powerupY + 50, 64, 64, powerupName, new Vector2(randomVelocityX, randomVelocityY)
-            );
+            Vector2 velocity = new Vector2(randomVelocityX, randomVelocityY);
+
+            EntityData data = new EntityData();
+            data.velocity = velocity;
+            data.type = new Type();
+            data.type.type = "Powerup";
+            data.type.subType = powerupName;
+            data.position = new Position();
+            data.position.x = powerupX;
+            data.position.y = powerupY +50;
+            data.name = "Powerup";
+            
+            LevelController.getInstance().handleSpawnRequests(data);
         }
     }
 }

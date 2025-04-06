@@ -2,18 +2,22 @@ package io.github.RangoUnchained.Model.Systems;
 
 import java.util.Arrays;
 
+import com.badlogic.gdx.math.Vector2;
+
 import io.github.RangoUnchained.Model.Components.InputComponent;
 import io.github.RangoUnchained.Model.Components.TutorialComponent;
 import io.github.RangoUnchained.Model.Entities.Entity;
 import io.github.RangoUnchained.Model.Tutorial.KillCountStep;
-import io.github.RangoUnchained.Model.Tutorial.KillEnemyStrategy;
+import io.github.RangoUnchained.Model.Tutorial.SpawnEntityStep;
 import io.github.RangoUnchained.Model.Tutorial.LevelCountDown;
 import io.github.RangoUnchained.Model.Tutorial.MoveLeftStrategy;
 import io.github.RangoUnchained.Model.Tutorial.MoveRightStrategy;
 import io.github.RangoUnchained.Model.Tutorial.NoteStrategy;
-import io.github.RangoUnchained.Model.Tutorial.PowerupStep;
 import io.github.RangoUnchained.Model.Tutorial.ShootStrategy;
 import io.github.RangoUnchained.Model.Tutorial.TutorialManager;
+import io.github.RangoUnchained.Model.level.GameLevel.LevelData.EntityData;
+import io.github.RangoUnchained.Model.level.GameLevel.LevelData.EntityData.Position;
+import io.github.RangoUnchained.Model.level.GameLevel.LevelData.EntityData.Type;
 
 /**
  * ECS system responsible for updating the tutorial.
@@ -32,18 +36,52 @@ public class TutorialSystem implements System {
         filter.require(TutorialComponent.class);
         filter.require(InputComponent.class);
 
+        EntityData data = new EntityData();
+        data.position = new Position();
+        data.position.x = 300;
+        data.position.y = 300;
+        data.type = new Type();
+        data.type.type = "ball";
+        data.type.subType = "TumbleWeed";
+        data.type.size = 2;
+        data.velocity = new Vector2(2,2);
+
+        EntityData data2 = new EntityData();
+        data2.position = new Position();
+        data2.position.x = 300;
+        data2.position.y = 300;
+        data2.type = new Type();
+        data2.type.type = "ball";
+        data2.type.subType = "Armedillo";
+        data2.type.size = 2;
+        data2.velocity = new Vector2(2,2);
+
+        EntityData data3 = new EntityData();
+        data3.position = new Position();
+        data3.position.x = 300;
+        data3.position.y = 300;
+        data3.name = "SpeedPowerUp";
+        data3.type = new Type();
+        data3.type.type = "powerup";
+        data3.type.subType = "speed";
+        data3.type.size = 2;
+        data3.velocity = new Vector2(2,2);
+
         // Initialize the TutorialManager with a sequence of tutorial strategies.
         tutorialManager = new TutorialManager(Arrays.asList(
             new MoveLeftStrategy(),
             new MoveRightStrategy(),
             new ShootStrategy(),
 
-            new KillEnemyStrategy("Ball: Armedillo Medium",1, "shoot the armedillo to split it",15),
+
+           
+
+            new SpawnEntityStep(data,1, "shoot the armedillo to split it",15),
             new KillCountStep(2, 15,"when the armedillo splits, shoot the small balls"),
             new NoteStrategy(2,"if enemies hit you, you lose a heart"),
-            new KillEnemyStrategy("Ball: Tumbleweed Big",2, "there are different types of enemies",15),
+            new SpawnEntityStep(data2,2, "there are different types of enemies",15),
             new NoteStrategy(5,"smaller enemies bounce lower!"),
-            new PowerupStep("SpeedPowerUp", "pick up the speed powerup to move faster and avoid enemies", 7),
+            new SpawnEntityStep(data3,100, "pick up the speed powerup to move faster and avoid enemies", 7),
             new NoteStrategy(2,"active powerups are shown on the top right"),
             new NoteStrategy(2,"if you lose all hearts, its game over"),
             new LevelCountDown()

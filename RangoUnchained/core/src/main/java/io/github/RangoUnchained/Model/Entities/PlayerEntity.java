@@ -29,6 +29,9 @@ public class PlayerEntity implements Entity{
         //addComponent(new TransformationComponent(2, 2, 2, 160,TransformationComponent.RECTANGLE));
         addComponent(new PowerUpComponent(-1));
     }
+    public PlayerEntity() {
+        //TODO Auto-generated constructor stub
+    }
     @Override
     public Component getComponent(Class<? extends Component> componentClass) {
         return components.get(componentClass);

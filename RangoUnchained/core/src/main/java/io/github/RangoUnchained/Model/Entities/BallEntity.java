@@ -26,6 +26,10 @@ public class BallEntity implements Entity{
         addComponent(ballComp);
     }
 
+    public BallEntity(){
+        
+    }
+
     @Override
     public Component getComponent(Class<? extends Component> componentClass) {
         return components.get(componentClass);

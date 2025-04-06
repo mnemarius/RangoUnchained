@@ -1,90 +1,118 @@
 {
-  "metaData": {
-    "levelnr": 1,
-    "theme": "Desert",
-    "completed": false,
-    "multiplayer": false,
-    "progress": 0,
-  },
-  "entitiesData": [
-	{
-		"name": "Background",
-		"position": {}
+	"metaData": {
+	  "levelnr": 1
 	},
-	{
-		"name": "Player-Rango",
-		"position": {
-			"x": 100,
-			"y": 150
-		}
-	},
-	{
-		"name": "Ball: Tumbleweed Medium",
-		"position": {
-			"x": 300,
-			"y": 400
-		},
-		"velocity": {
-			"x": 3
-		}
-	},
-	{
-		"name": "Ball: Tumbleweed Medium",
-		"position": {
-			"x": 200,
-			"y": 400
-		},
-		"velocity": {
-			"x": 3
-		}
-	},
-	{
-		"name": "Ball: Tumbleweed Medium",
-		"position": {
-			"x": 300,
-			"y": 400
-		},
-		"velocity": {
-			"x": -3
-		}
-	},
-	{
-		"name": "Ball: Tumbleweed Medium",
-		"position": {
-			"x": 600,
-			"y": 400
-		},
-		"velocity": {
-			"x": 2
-		}
-	},
-	{
-		"name": "ObsticleLeft",
-		"position": {
-			"x": 17,
-			"y": 400
-		}
-	},
-	{
-		"name": "ObsticleRight",
-		"position": {
-			"x": 1500,
-			"y": 480
-		}
-	},
-	{
-		"name": "ObsticleRoof",
-		"position": {
-			"x": 750,
-			"y": 900
-		}
-	},
-	{
-		"name": "ObsticleFloor",
-		"position": {
-			"x": 750,
-			"y": 32
-		}
-	}
-]
-}
+	"entitiesData": [
+	  {
+		  "name": "Background",
+		  "position": {},
+		  "type": {
+			"type":"Background",
+			"subType" : "Desert"
+		  }
+	  },
+	  {
+		  "name": "Player-Rango",
+		  "position": {
+			  "x": 100,
+			  "y": 150
+		  },
+		  "type":{
+			"type" : "Player",
+			
+			"subType" : "Rango"
+		  }
+	  },
+	  {
+		  "name": "Ball: Tumbleweed Small",
+		  "position": {
+			  "x": 800,
+			  "y": 400
+		  },
+		  "velocity": {
+			  "x": -2
+		  },
+		  "type":{
+			"type" : "Ball",
+			"size" : 1,
+			"subType" : "TumbleWeed"
+		  }
+	  },
+	  {
+		  "name": "Ball: Tumbleweed Medium",
+		  "position": {
+			  "x": 200,
+			  "y": 400
+		  },
+		  "velocity": {
+			  "x": 2
+		  },
+		  "type":{
+			"type" : "Ball",
+			"size" : 2,
+			"subType" : "TumbleWeed"
+		  }
+	  },
+	  {
+		  "name": "Ball: Tumbleweed Medium",
+		  "position": {
+			  "x": 400,
+			  "y": 400
+		  },
+		  "velocity": {
+			  "x": -2
+		  },
+		  "type":{
+			"type" : "Ball",
+			"size" : 2,
+			"subType" : "TumbleWeed"
+		  }
+	  },
+	  
+	  {
+		  "name": "ObsticleLeft",
+		  "position": {
+			  "x": 17,
+			  "y": 400
+		  },
+		  "type": {
+			"type": "Obsticle",
+			"subType": "Left"
+		  }
+	  },
+	  {
+		  "name": "ObsticleRight",
+		  "position": {
+			  "x": 1500,
+			  "y": 480
+		  },
+		  "type": {
+			"type": "Obsticle",
+			"subType": "Right"
+		  }
+	  },
+	  {
+		  "name": "ObsticleRoof",
+		  "position": {
+			  "x": 750,
+			  "y": 900
+		  },
+		  "type": {
+			"type": "Obsticle",
+			"subType": "Roof"
+		  }
+	  },
+	  {
+		  "name": "ObsticleFloor",
+		  "position": {
+			  "x": 750,
+			  "y": 32
+		  },
+		  "type": {
+			"type": "Obsticle",
+			"subType": "Floor"
+		  }
+	  }
+  ]
+  }
+  

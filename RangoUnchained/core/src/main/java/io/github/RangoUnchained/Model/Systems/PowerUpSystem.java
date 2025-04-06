@@ -86,6 +86,7 @@ public class PowerUpSystem implements System, ContactStrategy {
 
         playerUp.addPowerUp(powerUp.getPowerUpType(),8);
         applyPowerUpToPlayer(powerUp.getPowerUpType(), player);
+        Gdx.app.log("kill","powerup");
         kill(powerUpEntity);
     }
 

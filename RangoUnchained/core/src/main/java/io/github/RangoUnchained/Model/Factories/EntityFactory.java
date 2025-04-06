@@ -30,6 +30,8 @@ import io.github.RangoUnchained.Model.Entities.ObstacleEntity;
 import io.github.RangoUnchained.Model.Entities.PlayerEntity;
 import io.github.RangoUnchained.Model.Entities.PowerUpEntity;
 import io.github.RangoUnchained.Model.Entities.ProjectileEntity;
+import io.github.RangoUnchained.Model.level.GameLevel.LevelData;
+import io.github.RangoUnchained.Model.level.GameLevel.LevelData.EntityData;
 import io.github.RangoUnchained.Views.Utils.Constants;
 
 public class EntityFactory {
@@ -54,32 +56,32 @@ public class EntityFactory {
 
     private EntityFactory() {}
 
-    public static Entity createEntity(float x, float y, String name, World world, Vector2 velocity, int hp, int level) {
+    public static Entity createEntity(float x, float y, String name, World world, Vector2 velocity, int hp, int level, EntityData data,LevelData levelData) {
 
         Gdx.app.log("entity factory", "Name: " + name);
 
         if (name.startsWith("Player")) {
-            return createPlayerEntity(x, y, name, world, hp, level);
+            return PlayerFactory.create(data,levelData);
+            
 
         } else if (name.startsWith("Ball")) {
-            return createBallEntity(x, y, name, world,velocity);
+            return BallFactory.create(data);
 
         } else if (name.startsWith("Obsticle")) {
-            return createObstacleEntity(name, world, x, y);
+            return ObsticleFactory.create(data);
+            //return createObstacleEntity(name, world, x, y);
 
         } else if (name.startsWith("Projectile")) {
-            return createProjectileEntity(x, y, "tounge/Tongue-3.png", world);
+            return ProjectileFactory.create(data);
+            //return createProjectileEntity(x, y, "tounge/Tongue-3.png", world);
         }
         else if (name.startsWith("Background")) {
-            return createBackground();
-        } else if (name.startsWith("SpeedPowerUp")) {
-            return createPowerUp(x, y, "Powerup/Speed.png", world, 0,velocity);
-        } else if (name.startsWith("ShieldPowerUp")) {
-            return createPowerUp(x, y, "Powerup/Shield.png", world, 1,velocity);
-        }else if (name.startsWith("sizePowerUp")) {
-            //TODO: change sprite to actual sprite
-            return createPowerUp(x, y, "Powerup/Shield.png", world, 2,velocity);
+            return UtilFactory.create(data);
+            
+        } else if (name.startsWith("Powerup")) {
+            return PowerupFactory.create(data);
         }
+          
 
 
         // More entity types can be added here
@@ -141,9 +143,6 @@ public class EntityFactory {
     private static final float SMALLPULSE = 0.005f;
     private static final float MEDIUMPULSE = 0.01f;
     private static final float BIGPULSE = 0.03f;
-
-
-
 
 
 

@@ -1,0 +1,114 @@
+{
+"metaData": {
+	"progress": 1,
+	"levelnr": 1,
+	"score": 1,
+	"time": 10.041438476648182
+},
+"entitiesData": [
+	{
+		"name": "Background",
+		"position": {},
+		"type": {
+			"type": "Background",
+			"subType": "Desert"
+		}
+	},
+	{
+		"name": "ObsticleLeft",
+		"position": {
+			"x": 17,
+			"y": 400
+		},
+		"type": {
+			"type": "Obsticle",
+			"subType": "Left"
+		}
+	},
+	{
+		"name": "ObsticleRight",
+		"position": {
+			"x": 1500,
+			"y": 480
+		},
+		"type": {
+			"type": "Obsticle",
+			"subType": "Right"
+		}
+	},
+	{
+		"name": "ObsticleRoof",
+		"position": {
+			"x": 750,
+			"y": 900
+		},
+		"type": {
+			"type": "Obsticle",
+			"subType": "Roof"
+		}
+	},
+	{
+		"name": "ObsticleFloor",
+		"position": {
+			"x": 750,
+			"y": 32
+		},
+		"type": {
+			"type": "Obsticle",
+			"subType": "Floor"
+		}
+	},
+	{
+		"name": "Player-null",
+		"position": {
+			"x": 191.40683,
+			"y": 150
+		},
+		"health": 7
+	},
+	{
+		"name": "Ball: Tumbleweed Small",
+		"position": {
+			"x": 1443.7665,
+			"y": 159.12782
+		},
+		"velocity": {
+			"x": -1.9602,
+			"y": 6.5994215
+		}
+	},
+	{
+		"name": "Ball: Tumbleweed Medium",
+		"position": {
+			"x": 479.82947,
+			"y": 327.72757
+		},
+		"velocity": {
+			"x": -1.9800001,
+			"y": 0.60272664
+		}
+	},
+	{
+		"name": "Ball: Tumbleweed Small",
+		"position": {
+			"x": 1011.8584,
+			"y": 369.54388
+		},
+		"velocity": {
+			"x": -1.9602,
+			"y": -3.8466485
+		}
+	},
+	{
+		"name": "Ball: Tumbleweed Small",
+		"position": {
+			"x": 783.2562,
+			"y": 455.48108
+		},
+		"velocity": {
+			"x": -1.9602,
+			"y": 0.6691674
+		}
+	}
+]
+}

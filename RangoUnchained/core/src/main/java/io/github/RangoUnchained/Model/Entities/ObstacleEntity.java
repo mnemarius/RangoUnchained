@@ -16,11 +16,14 @@ public class ObstacleEntity implements Entity {
         addComponent(spriteComponent);
         addComponent(new ContactComponent());
     }
+    public ObstacleEntity() {
+        //TODO Auto-generated constructor stub
+    }
     @Override
     public Component getComponent(Class<? extends Component> componentClass) {
         return components.get(componentClass);
     }
-    private <T extends Component> void addComponent(T component) {
+    public <T extends Component> void addComponent(T component) {
         components.put(component.getClass(), component);
     }
 

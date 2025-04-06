@@ -123,8 +123,6 @@ public class GameFileHandler {
         if (tempFile.exists()) {
             //tempFile.moveTo(file);
         }
-        Gdx.app.log("Checkpoint", "Written data: " + file.readString());
-
     }
     
 

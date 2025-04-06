@@ -18,13 +18,7 @@ public class SpawnQueue {
         return temp;
     }
 
-    public void addSpawnRequest(float xPos, float yPos, int width, int width2, String name, Vector2 velocity, World world) {
-        GameLevel.LevelData.EntityData data = new EntityData();
-        data.name = name;
-        data.position = new Position();
-        data.position.x = xPos;
-        data.position.y = yPos;
-        data.velocity = velocity;
+    public void addSpawnRequest(EntityData data) {
         spawningEntities.add(data);
     }
 }

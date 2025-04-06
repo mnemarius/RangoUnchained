@@ -21,11 +21,14 @@ public class ProjectileEntity implements Entity{
         addComponent(transComp);
         addComponent(new ContactComponent());
     }
+    public ProjectileEntity() {
+        //TODO Auto-generated constructor stub
+    }
     @Override
     public Component getComponent(Class<? extends Component> componentClass) {
         return components.get(componentClass);
     }
-    private <T extends Component> void addComponent(T component) {
+    public <T extends Component> void addComponent(T component) {
         components.put(component.getClass(), component);
     }
 }

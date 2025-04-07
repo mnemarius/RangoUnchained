@@ -29,10 +29,6 @@ public class BallSplitting implements ContactStrategy{
 
     public void ProjectileBallContact(CollisionEvent collisionEvent){
 
-       
-
-        Gdx.app.log("Projectile","fjfj");
-
         BallEntity ball;
 
         if (collisionEvent.entityA instanceof BallEntity) {

@@ -9,7 +9,6 @@ import io.github.RangoUnchained.Controllers.LevelController;
 import io.github.RangoUnchained.Model.Components.BodyComponent;
 import io.github.RangoUnchained.Model.Entities.Entity;
 import io.github.RangoUnchained.Model.Factories.EntityFactory;
-import io.github.RangoUnchained.Model.Factories.EntityFactory2;
 import io.github.RangoUnchained.Model.level.GameLevel.LevelData.EntityData;
 
 /**
@@ -193,7 +192,7 @@ public class GameLevel {
             levelData.metaData = new LevelData.MetaData();
             levelData.metaData.levelnr = levelNumber;
             Vector2 velocity = data.velocity == null ? new Vector2() : data.velocity;
-            Entity entity = EntityFactory2.create(data,levelData);
+            Entity entity = EntityFactory.create(data,levelData);
             if (entity != null){
                 entities.add(entity);
             }

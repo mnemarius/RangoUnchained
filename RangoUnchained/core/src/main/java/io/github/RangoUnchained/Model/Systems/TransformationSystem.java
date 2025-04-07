@@ -198,6 +198,9 @@ public class TransformationSystem implements System{
         fixtureDef.density = oldFixture.getDensity();
         fixtureDef.friction = oldFixture.getFriction();
         fixtureDef.restitution = oldFixture.getRestitution();
+        fixtureDef.filter.categoryBits = oldFixture.getFilterData().categoryBits;
+        fixtureDef.filter.maskBits = oldFixture.getFilterData().maskBits;
+        
 
         // Attach the new fixture to the same body
         body.createFixture(fixtureDef);

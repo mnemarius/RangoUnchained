@@ -71,14 +71,14 @@ public class PowerUpSystem implements System, ContactStrategy {
     /**contact strategy between playerEntity and Ballentity */
     private void applyPowerUp(ContactSystem.CollisionEvent collisionEvent) {
         PlayerEntity player;
-        Entity powerUpEntity;
+        PowerUpEntity powerUpEntity;
 
         if (collisionEvent.entityA instanceof PlayerEntity) {
             player = (PlayerEntity) collisionEvent.entityA;
-            powerUpEntity = collisionEvent.entityB;
+            powerUpEntity = (PowerUpEntity)collisionEvent.entityB;
         } else {
             player = (PlayerEntity) collisionEvent.entityB;
-            powerUpEntity = collisionEvent.entityA;
+            powerUpEntity = (PowerUpEntity)collisionEvent.entityA;
         }
 
         PowerUpComponent powerUp = (PowerUpComponent) powerUpEntity.getComponent(PowerUpComponent.class);

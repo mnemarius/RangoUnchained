@@ -9,7 +9,6 @@ import io.github.RangoUnchained.Model.Components.ContactComponent;
 import io.github.RangoUnchained.Model.Components.PowerUpComponent;
 import io.github.RangoUnchained.Model.Components.SpeedComponent;
 import io.github.RangoUnchained.Model.Components.SpriteComponent;
-import io.github.RangoUnchained.Model.Entities.Entity;
 import io.github.RangoUnchained.Model.Entities.PowerUpEntity;
 import io.github.RangoUnchained.Model.level.GameLevel.LevelData.EntityData;
 import io.github.RangoUnchained.Views.Utils.Constants;
@@ -43,7 +42,7 @@ public class PowerupFactory {
         entityData.position.x,
         entityData.position.y,
         BodyDef.BodyType.DynamicBody, 
-        BodyFactory.createNoxBounceBoxFixture(width, height, EntityFactory2.CATEGORY_POWERUP, EntityFactory2.MASK_POWERUP), true);
+        BodyFactory.createNoxBounceBoxFixture(width, height, EntityFactory.CATEGORY_POWERUP, EntityFactory.MASK_POWERUP), true);
         body.getBody().setLinearVelocity(entityData.velocity);
         body.getBody().setUserData(powerup);
         return body;

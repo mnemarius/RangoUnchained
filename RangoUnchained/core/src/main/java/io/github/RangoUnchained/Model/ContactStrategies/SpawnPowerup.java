@@ -25,7 +25,6 @@ public class SpawnPowerup implements ContactStrategy{
     }
 
     public void ProjectileBallContact(CollisionEvent collisionEvent){
-        Gdx.app.log("Projectile","fjfj");
 
         BallEntity ball;
 

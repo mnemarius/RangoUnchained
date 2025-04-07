@@ -36,7 +36,7 @@ public abstract class BaseScreen extends ScreenAdapter {
         viewport = new FitViewport(WORLD_WIDTH, WORLD_HEIGHT, camera);
         stage = new Stage(viewport);
 
-        camera.setToOrtho(false); // THIS IS CRUCIAL
+        camera.setToOrtho(false);
         camera.position.set(viewport.getWorldWidth() / 2f, viewport.getWorldHeight() / 2f, 0);
         camera.update();
     }

@@ -1,7 +1,5 @@
 package io.github.RangoUnchained.Model.Systems;
 
-import com.badlogic.gdx.Gdx;
-
 import io.github.RangoUnchained.Controllers.LevelController;
 import io.github.RangoUnchained.Model.Components.LifeTimeComponent;
 import io.github.RangoUnchained.Model.Entities.Entity;

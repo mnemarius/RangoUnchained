@@ -38,7 +38,7 @@ public class GameLevel {
         levelNumber = number;
         GameFileHandler.getInstance().setLevelNumber(number);
         LevelData levelData;
-    
+
         // Try to load the checkpoint file first.
         System.out.println("DEBUG: Attempting to load 'levels/checkpoint.json'");
         if (GameFileHandler.getInstance().makeLevelData("levels/checkpoint.json") != null) {
@@ -48,59 +48,56 @@ public class GameLevel {
             levelData = GameFileHandler.getInstance().makeLevelData("levels/checkpointBackup.json");
             System.out.println("DEBUG: 'levels/checkpoint.json' not found. Loaded 'levels/checkpointBackup.json' instead");
         }
-    
+
         if (levelData == null) {
             System.out.println("DEBUG: LevelData is null, initializing new LevelData and MetaData.");
             levelData = new GameLevel.LevelData();
             levelData.metaData = new LevelData.MetaData();
         }
-    
+
         // Save the entities data from the levelData.
         entitiesData = levelData.entitiesData;
-    
+
         // Print metadata details for debugging.
-        System.out.println("DEBUG: Level Metadata - progress: " + levelData.metaData.progress 
-                + " | levelnr: " + levelData.metaData.levelnr 
+        System.out.println("DEBUG: Level Metadata - progress: " + levelData.metaData.progress
+                + " | levelnr: " + levelData.metaData.levelnr
                 + " | chosen level number: " + number);
-                
+
         // If the game was not in progress or the chosen level doesn't match the metadata, load the proper level.
         if (levelData.metaData.progress == 0 || levelData.metaData.levelnr != number) {
             System.out.println("DEBUG: Progress is 0 or level number mismatch. Loading 'levels/level" + number + ".json'");
             levelData = GameFileHandler.getInstance().makeLevelData("levels/level" + number + ".json");
             entitiesData = levelData.entitiesData;
         }
-    
+
         // Check for null entitiesData.
         if (levelData.entitiesData == null) {
             Gdx.app.log("JSON_Error", "No entitiesData found in JSON file.");
             System.out.println("DEBUG: entitiesData is null, initializing new ArrayList.");
             levelData.entitiesData = new ArrayList<>();
         }
-    
-        Gdx.app.log("JSON_testing", "levelName: " + levelData.metaData.levelnr);
-        System.out.println("DEBUG: levelName from metaData: " + levelData.metaData.levelnr);
-        
+
         // If the metadata level number is 0, reload the level.
         if (levelData.metaData.levelnr == 0) {
             System.out.println("DEBUG: metaData number is 0, reloading 'levels/level" + number + ".json'");
             levelData = GameFileHandler.getInstance().makeLevelData("levels/level" + number + ".json");
             entitiesData = levelData.entitiesData;
         }
-        
+
         // Set score and timer.
         System.out.println("DEBUG: Setting score to " + levelData.metaData.score);
         scoreManager.setScore(levelData.metaData.score);
-        
+
         System.out.println("DEBUG: Setting timer to " + levelData.metaData.time);
         timer.setTime(levelData.metaData.time);
-        
+
         // Spawn entities.
         System.out.println("DEBUG: Spawning entities with level number: " + levelData.metaData.levelnr);
         spawn(levelData.entitiesData, levelData.metaData.levelnr);
-        
+
         System.out.println("DEBUG: Level load complete.");
     }
-    
+
 
     public void checkpoint(float delta){
         CheckpointHandler.checkPoint(delta, entitiesData, entities, levelNumber, scoreManager.getScore(), timer.getTime());
@@ -109,25 +106,6 @@ public class GameLevel {
 
     public Timer getTimer() {
         return this.timer;
-    }
-
-
-    /**
-     * Removes all entities from the level.
-     */
-    public void clear() {
-        entities.clear();
-        //TODO more logic? disposing?
-    }
-
-    /**
-     * Adds a new entity to the level.
-     *
-     * @param entity The entity to add.
-     * @return {@code true} if the entity was successfully added.
-     */
-    public boolean addEntity(Entity entity) {
-        return entities.add(entity);
     }
 
     /**
@@ -148,10 +126,14 @@ public class GameLevel {
          * Represents entity data used for JSON deserialization.
          */
         public static class EntityData {
+
             public String name;
             public Position position;
+            public String spritePath;
             public int health;
             public Vector2 velocity;
+            public Dimension dimension;
+            public Type type;
 
             /**
              * Represents a 2D position with x and y coordinates.
@@ -159,6 +141,17 @@ public class GameLevel {
             public static class Position {
                 public float x;
                 public float y;
+            }
+
+            public static class Dimension {
+                public float width;
+                public float height;
+            }
+
+            public static class Type{
+                public String type;
+                public int size;
+                public String subType; // For specific categorization, e.g., specific powerup type
             }
         }
 
@@ -176,15 +169,9 @@ public class GameLevel {
         }
     }
 
-
-    public void addEntities(ArrayList<Entity> spawningEntities) {
-        entities.addAll(spawningEntities);
-    }
-
     public void removeEntities(ArrayList<Entity> removalEntities) {
-
         for (Entity e : removalEntities){
-
+            Gdx.app.log("REMOVAL_QUEUE", "Actually removing " + e.getClass().getSimpleName());
             if (e.getComponent(BodyComponent.class)!= null){
                 Body body = ((BodyComponent) e.getComponent(BodyComponent.class)).getBody();
                 if (body != null) {
@@ -192,16 +179,16 @@ public class GameLevel {
                 }
             }
         }
-
         entities.removeAll(removalEntities);
     }
 
     public void spawn(ArrayList<EntityData> spawningEntities, int levelNumber) {
         for (EntityData data: spawningEntities){
-            Gdx.app.log("JSON_testing", "Name: " + data.name);
-            Gdx.app.log("JSON_testing", "Position: (" + data.position.x + ", " + data.position.y + ")");
+            LevelData levelData = new LevelData();
+            levelData.metaData = new LevelData.MetaData();
+            levelData.metaData.levelnr = levelNumber;
             Vector2 velocity = data.velocity == null ? new Vector2() : data.velocity;
-            Entity entity = EntityFactory.createEntity(data.position.x, data.position.y, data.name, LevelController.getInstance().getWorld(),velocity, data.health, levelNumber);
+            Entity entity = EntityFactory.create(data,levelData);
             if (entity != null){
                 entities.add(entity);
             }

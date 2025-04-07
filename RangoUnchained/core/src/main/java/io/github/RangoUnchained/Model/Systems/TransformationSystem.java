@@ -184,7 +184,6 @@ public class TransformationSystem implements System{
         // Transform the sprite size and position
         sprite.setSize(newHalfWidth * Constants.PPM*2 , newHalfHeight * Constants.PPM *2);
         //sprite.setPosition((body.getPosition().x*Constants.PPM  - ((newHalfWidth*Constants.PPM ))/2), (body.getPosition().y*Constants.PPM - newHalfHeight*Constants.PPM)/2);
-        Gdx.app.log("scale",newHalfWidth+ ",height"+newHalfHeight + ",offsetX "+offsetX+ ",offsetY" + offsetY );
 
         // Remove old fixture
         body.destroyFixture(oldFixture);
@@ -199,6 +198,9 @@ public class TransformationSystem implements System{
         fixtureDef.density = oldFixture.getDensity();
         fixtureDef.friction = oldFixture.getFriction();
         fixtureDef.restitution = oldFixture.getRestitution();
+        fixtureDef.filter.categoryBits = oldFixture.getFilterData().categoryBits;
+        fixtureDef.filter.maskBits = oldFixture.getFilterData().maskBits;
+        
 
         // Attach the new fixture to the same body
         body.createFixture(fixtureDef);

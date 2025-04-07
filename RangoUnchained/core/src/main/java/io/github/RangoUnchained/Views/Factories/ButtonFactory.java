@@ -1,4 +1,4 @@
-package io.github.RangoUnchained.Views.Utils;
+package io.github.RangoUnchained.Views.Factories;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -23,7 +23,6 @@ public class ButtonFactory {
 
 
             if (level > GameFileHandler.getInstance().getProgress()) {
-                Gdx.app.log("ButtonFactory", "Level " + level + " is locked."+ GameFileHandler.getInstance().getProgress());
                 button.setDisabled(true);
                 button.setColor(0.5f, 0.5f, 0.5f, 1); // Set to a gray color to indicate it's disabled
                

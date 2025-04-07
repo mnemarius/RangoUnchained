@@ -7,7 +7,6 @@ import java.util.Map;
 
 import io.github.RangoUnchained.Controllers.LevelController;
 import io.github.RangoUnchained.Model.Components.PowerUpComponent;
-import io.github.RangoUnchained.Model.Components.SpeedComponent;
 import io.github.RangoUnchained.Model.Entities.Entity;
 import io.github.RangoUnchained.Model.Entities.PlayerEntity;
 import io.github.RangoUnchained.Model.Entities.PowerUpEntity;
@@ -25,7 +24,6 @@ public class PowerUpSystem implements System, ContactStrategy {
     public PowerUpSystem() {
         filter.require(PowerUpComponent.class);
 
-        // Put all strategies TODO
         powerUpStrategies.put(0, new SpeedUpPowerUp());
         powerUpStrategies.put(1, new ShieldPowerUp());
         powerUpStrategies.put(2,new ResizeballsStrategy());
@@ -38,18 +36,6 @@ public class PowerUpSystem implements System, ContactStrategy {
             PowerUpComponent playerUp = (PowerUpComponent) entity.getComponent(PowerUpComponent.class);
             updatePowerUps(playerUp.getActivePowerUps(),entity);
         }
-
-        SpeedComponent speed = (SpeedComponent) entity.getComponent(SpeedComponent.class);
-        /**
-        if (speed.getSpeedBoostTimer() > 0) {
-            float delta = Gdx.graphics.getDeltaTime();
-            speed.speedBoostTimer -= delta;
-
-            if (speed.getSpeedBoostTimer() <= 0) {
-                speed.setCurrentSpeed(speed.getBaseSpeed());
-                speed.setSpeedBoostTimer(0);
-            }
-        }*/
     }
 
     public void updatePowerUps(Map<Integer, Float> powerups, Entity entity) {
@@ -70,8 +56,7 @@ public class PowerUpSystem implements System, ContactStrategy {
     }
 
     private void kill(Entity entity) {
-        LevelController.getInstance().handleRemovalRequests(entity);
-        //some other logic TODO
+        LevelController.getInstance().getLevel().getEntities().remove(entity);
     }
 
     @Override
@@ -86,14 +71,14 @@ public class PowerUpSystem implements System, ContactStrategy {
     /**contact strategy between playerEntity and Ballentity */
     private void applyPowerUp(ContactSystem.CollisionEvent collisionEvent) {
         PlayerEntity player;
-        Entity powerUpEntity;
+        PowerUpEntity powerUpEntity;
 
         if (collisionEvent.entityA instanceof PlayerEntity) {
             player = (PlayerEntity) collisionEvent.entityA;
-            powerUpEntity = collisionEvent.entityB;
+            powerUpEntity = (PowerUpEntity)collisionEvent.entityB;
         } else {
             player = (PlayerEntity) collisionEvent.entityB;
-            powerUpEntity = collisionEvent.entityA;
+            powerUpEntity = (PowerUpEntity)collisionEvent.entityA;
         }
 
         PowerUpComponent powerUp = (PowerUpComponent) powerUpEntity.getComponent(PowerUpComponent.class);
@@ -101,6 +86,7 @@ public class PowerUpSystem implements System, ContactStrategy {
 
         playerUp.addPowerUp(powerUp.getPowerUpType(),8);
         applyPowerUpToPlayer(powerUp.getPowerUpType(), player);
+        Gdx.app.log("kill","powerup");
         kill(powerUpEntity);
     }
 

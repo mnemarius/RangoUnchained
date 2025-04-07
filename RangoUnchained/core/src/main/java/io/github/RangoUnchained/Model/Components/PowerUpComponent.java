@@ -1,9 +1,4 @@
 package io.github.RangoUnchained.Model.Components;
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.Sprite;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -16,12 +11,10 @@ public class PowerUpComponent implements Component {
 
 
     private int powerUpType;
-    private float powerUpTimer;
     private Map<Integer, Float> activePowerUps; // Stores power-up type and remaining duration
 
     public PowerUpComponent(int powerUpType) {
         this.powerUpType = powerUpType;
-        this.powerUpTimer = 0;
         this.activePowerUps = new HashMap<>();
     }
 

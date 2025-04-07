@@ -9,8 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 
 import io.github.RangoUnchained.Model.Firebase.FirebaseManager;
 import io.github.RangoUnchained.Model.Firebase.UserInfo;
-import io.github.RangoUnchained.Views.GamePlayView;
-import io.github.RangoUnchained.Views.MainMenuView;
+import io.github.RangoUnchained.Views.Menus.MainMenuView;
 
 public class GameController extends Game {
 

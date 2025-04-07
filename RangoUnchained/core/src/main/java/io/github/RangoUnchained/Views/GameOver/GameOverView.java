@@ -1,4 +1,4 @@
-package io.github.RangoUnchained.Views;
+package io.github.RangoUnchained.Views.GameOver;
 
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
@@ -6,8 +6,12 @@ import io.github.RangoUnchained.Controllers.GameController;
 import io.github.RangoUnchained.Controllers.LevelController;
 import io.github.RangoUnchained.Model.Firebase.FirebaseManager;
 import io.github.RangoUnchained.Model.level.GameFileHandler;
+import io.github.RangoUnchained.Views.Factories.ButtonFactory;
+import io.github.RangoUnchained.Views.Gameplay.GamePlayView;
+import io.github.RangoUnchained.Views.Menus.MainMenuView;
+import io.github.RangoUnchained.Views.Menus.SelectLevelView;
+import io.github.RangoUnchained.Views.Scoreboard.ScoreboardView;
 import io.github.RangoUnchained.Views.Utils.BaseScreen;
-import io.github.RangoUnchained.Views.Utils.ButtonFactory;
 public class GameOverView extends BaseScreen {
 
     int levelNumber;

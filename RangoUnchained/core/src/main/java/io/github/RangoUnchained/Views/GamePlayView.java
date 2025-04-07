@@ -26,8 +26,10 @@ import io.github.RangoUnchained.Model.Entities.Entity;
 import io.github.RangoUnchained.Model.Systems.InputSystem;
 import io.github.RangoUnchained.Model.Systems.TutorialSystem;
 import io.github.RangoUnchained.Model.level.GameFileHandler;
+import io.github.RangoUnchained.Views.Factories.ButtonFactory;
+import io.github.RangoUnchained.Views.GameOver.GameOverView;
+import io.github.RangoUnchained.Views.Menus.PauseMenu;
 import io.github.RangoUnchained.Views.Utils.BaseScreen;
-import io.github.RangoUnchained.Views.Utils.ButtonFactory;
 
 public class GamePlayView extends BaseScreen {
 
@@ -43,7 +45,6 @@ public class GamePlayView extends BaseScreen {
         controller = LevelController.getInstance();
         controller.initializeSystems(levelNumber);
         pauseMenu = new PauseMenu(game, levelNumber);
-        Gdx.app.log("GamePlayView: " + levelNumber, "load");
         box2DDebugRenderer = new Box2DDebugRenderer();
 
     }

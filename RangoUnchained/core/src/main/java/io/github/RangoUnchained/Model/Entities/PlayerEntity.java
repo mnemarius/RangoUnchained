@@ -12,7 +12,6 @@ import io.github.RangoUnchained.Model.Components.InputComponent;
 import io.github.RangoUnchained.Model.Components.PowerUpComponent;
 import io.github.RangoUnchained.Model.Components.SpeedComponent;
 import io.github.RangoUnchained.Model.Components.SpriteComponent;
-import io.github.RangoUnchained.Model.Components.TransformationComponent;
 
 public class PlayerEntity implements Entity{
 
@@ -29,6 +28,9 @@ public class PlayerEntity implements Entity{
         addComponent(animationComponent);
         //addComponent(new TransformationComponent(2, 2, 2, 160,TransformationComponent.RECTANGLE));
         addComponent(new PowerUpComponent(-1));
+    }
+    public PlayerEntity() {
+        //TODO Auto-generated constructor stub
     }
     @Override
     public Component getComponent(Class<? extends Component> componentClass) {

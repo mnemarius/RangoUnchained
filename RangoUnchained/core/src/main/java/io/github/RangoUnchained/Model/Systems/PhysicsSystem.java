@@ -50,17 +50,12 @@ public class PhysicsSystem implements System, ContactStrategy {
         // Convert physics (meters) position to screen (pixels) position
         float screenX = ((body.getPosition().x * Constants.PPM) - sprite.getWidth() / 2f);
         float screenY = ((body.getPosition().y * Constants.PPM) - sprite.getHeight() / 2f);
-
-        //Gdx.app.log("spritePos",screenX+","+screenY);
-        //Gdx.app.log("pos", entity.getClass().getName()+body.getPosition().y+","+body.getPosition().x);
-
         sprite.setPosition(screenX, screenY);
     }
 
 
 
     private void handleBallFloorCollision(CollisionEvent collisionEvent) {
-        Gdx.app.log("contact","ballfloor");
         BallEntity ball;
 
         if (collisionEvent.entityA instanceof BallEntity) {

@@ -1,7 +1,9 @@
 package io.github.RangoUnchained.Controllers;
 
 import java.util.ArrayList;
+import java.util.List;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.World;
 
@@ -21,6 +23,7 @@ import io.github.RangoUnchained.Model.Systems.System;
 import io.github.RangoUnchained.Model.Systems.SystemManager;
 import io.github.RangoUnchained.Model.level.GameFileHandler;
 import io.github.RangoUnchained.Model.level.GameLevel;
+import io.github.RangoUnchained.Model.level.GameLevel.LevelData.EntityData;
 
 public class LevelController {
 
@@ -47,27 +50,14 @@ public class LevelController {
         levelController = null;
     }
 
-    /** clear systems (TODO) */
-    public void clearSystems() {
-        level.clear();
-    }
-
-    /** should be handled differently */
-
-    /** adds entity to level */
-    public void addEntity(Entity e) {
-        level.addEntity(e);
-    }
 
     public void handleRemovalRequests(Entity entity) {
        removalQueue.addRemovalRequest(entity);
     }
 
-    public void handleSpawnRequests(float xPos ,float yPos,int width, int height, String name, Vector2 velocity) {
-
-            spawnQueue.addSpawnRequest(xPos, yPos, width, width, name, velocity, getWorld());
+    public void handleSpawnRequests(EntityData data) {
+        spawnQueue.addSpawnRequest(data);
     }
-
 
     public void excecuteSpawnQueue() {
         level.spawn(spawnQueue.retrieveSpawningEntities(),1);
@@ -77,8 +67,6 @@ public class LevelController {
         level.removeEntities(removalQueue.getRemovalEntities(getWorld()));
     }
 
-    // Skal ta inn JSON etterhvert (tar inn info om hvilke entiteter vi vil ha på hvert level)
-    // Initializes systems with entities
     public void initializeSystems(int levelNumber) {
         this.systemManager = new SystemManager();
         this.level = new GameLevel(levelNumber);

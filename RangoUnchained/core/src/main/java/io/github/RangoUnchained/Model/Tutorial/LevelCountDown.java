@@ -1,9 +1,7 @@
 package io.github.RangoUnchained.Model.Tutorial;
 
-import io.github.RangoUnchained.Controllers.GameController;
 import io.github.RangoUnchained.Controllers.LevelController;
 import io.github.RangoUnchained.Model.level.GameFileHandler;
-import io.github.RangoUnchained.Views.GamePlayView;
 
 public class LevelCountDown implements TutorialStepStrategy{
 

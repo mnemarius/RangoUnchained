@@ -1,9 +1,5 @@
 package io.github.RangoUnchained.Model.Tutorial;
 
-import com.badlogic.gdx.math.Vector2;
-
-import io.github.RangoUnchained.Controllers.LevelController;
-
 public class KillCountStep implements TutorialStepStrategy{
 
     int amountKills;

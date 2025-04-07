@@ -1,7 +1,5 @@
 package io.github.RangoUnchained.Model.Components;
 
-import com.badlogic.gdx.Gdx;
-
 public class TransformationComponent implements Component {
     
     int heightScale;

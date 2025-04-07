@@ -56,7 +56,7 @@ public class PowerUpSystem implements System, ContactStrategy {
     }
 
     private void kill(Entity entity) {
-        LevelController.getInstance().handleRemovalRequests(entity);
+        LevelController.getInstance().getLevel().getEntities().remove(entity);
     }
 
     @Override

@@ -61,9 +61,4 @@ public class HealthSystem implements System, ContactStrategy{
             LevelController.getInstance().getSystem(TutorialSystem.class).flagPlayerHit();
         }
     }
-
-
-
-
-
 }

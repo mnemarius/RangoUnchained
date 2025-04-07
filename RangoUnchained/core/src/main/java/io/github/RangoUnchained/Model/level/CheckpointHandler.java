@@ -1,5 +1,7 @@
 package io.github.RangoUnchained.Model.level;
 
+import com.badlogic.gdx.Gdx;
+
 import java.util.ArrayList;
 
 import io.github.RangoUnchained.Model.Components.BallComponent;
@@ -34,6 +36,8 @@ public class CheckpointHandler {
             return;
         }
 
+        checkpointCounter = 0;
+
         ArrayList<LevelData.EntityData> entitiesDataCheckPoint = new ArrayList<>();
 
         // Add every entity that is not a player of ball
@@ -53,6 +57,7 @@ public class CheckpointHandler {
             }
         }
 
+
         // Set metaData
         LevelData.MetaData metaData = new LevelData.MetaData();
         metaData.progress = 1; // Set to on-going
@@ -69,7 +74,7 @@ public class CheckpointHandler {
         GameFileHandler.getInstance().writeLevelDataToLocalFile(levelData, "levels/checkpointBackup.json");
 
         // After writing, reset counter.
-        checkpointCounter = 0;
+
     }
 
 
@@ -99,6 +104,7 @@ public class CheckpointHandler {
      */
     public static EntityData makeBallEntity(Entity entity) {
         EntityData entityData = new EntityData();
+        entityData.type = new EntityData.Type();
         // Fetch needed components
         BodyComponent body = (BodyComponent) entity.getComponent(BodyComponent.class);
         StatComponent stat = (StatComponent) entity.getComponent(StatComponent.class);
@@ -117,8 +123,14 @@ public class CheckpointHandler {
         entityPosition.y = sprite.getSprite().getY();
         entityData.position = entityPosition;
 
+        entityData.type.type = "Ball";
+        entityData.type.subType = ballComp.getTypeName();
+
         // Set the velocity property
         entityData.velocity = body.getBody().getLinearVelocity();
+
+        int timesPopped = stat.getTimesPopped();
+        entityData.type.size = (3 - timesPopped);
         return entityData;
     }
 
@@ -144,6 +156,11 @@ public class CheckpointHandler {
         entityPosition.y = 150;
         entityData.position = entityPosition;
         entityData.health = health.getHealth();
+
+        entityData.type = new EntityData.Type();
+        entityData.type.type = "Player";
+        entityData.type.subType = "Rango";
+
 
         return entityData;
     }

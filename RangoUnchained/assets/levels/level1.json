@@ -19,7 +19,7 @@
 		  },
 		  "type":{
 			"type" : "Player",
-			
+
 			"subType" : "Rango"
 		  }
 	  },
@@ -68,7 +68,6 @@
 			"subType" : "TumbleWeed"
 		  }
 	  },
-	  
 	  {
 		  "name": "ObsticleLeft",
 		  "position": {
@@ -115,4 +114,3 @@
 	  }
   ]
   }
-  

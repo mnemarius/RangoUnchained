@@ -22,6 +22,8 @@ public class SpawnPowerup implements ContactStrategy{
         BallEntity.class, ProjectileEntity.class,
         this::ProjectileBallContact, // For beginContact
         null);
+
+
     }
 
     public void ProjectileBallContact(CollisionEvent collisionEvent){
@@ -36,7 +38,7 @@ public class SpawnPowerup implements ContactStrategy{
 
         SpriteComponent spriteComponent = (SpriteComponent) ball.getComponent(SpriteComponent.class);
 
-        if (Math.random() < 0.98) { // 20% chance to spawn a powerup
+        if (Math.random() < 0.20) { // 20% chance to spawn a powerup
             String[] powerupTypes = {"Shield", "Speed"};
             String powerupName = powerupTypes[(int) (Math.random() * powerupTypes.length)];
 
@@ -56,7 +58,8 @@ public class SpawnPowerup implements ContactStrategy{
             data.position.x = powerupX;
             data.position.y = powerupY +50;
             data.name = "Powerup";
-            
+            data.spritePath = "powerups/" + powerupName.toLowerCase() + ".png";
+
             LevelController.getInstance().handleSpawnRequests(data);
         }
     }

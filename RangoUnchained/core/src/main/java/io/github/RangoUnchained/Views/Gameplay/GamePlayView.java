@@ -26,7 +26,7 @@ public class GamePlayView extends BaseScreen {
 
     public GamePlayView(int levelNumber) {
         super(GameController.getInstance());
-        
+
         LevelController.resetInstance();
         controller = LevelController.getInstance();
         controller.initializeSystems(levelNumber);
@@ -46,12 +46,12 @@ public class GamePlayView extends BaseScreen {
     public void render(float delta) {
         try{
 
-        
+
         // Clear the screen and update camera
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
         camera.update();
         viewport.apply();
-        
+
         drawGame();
 
         if (!pauseMenu.isPaused()) {
@@ -59,7 +59,7 @@ public class GamePlayView extends BaseScreen {
             controller.step(1 / 60f, 6, 2);
             controller.update(delta);
 
-            
+
             GamePlayUI.getButtonByName("Pause",stage).setVisible(true);
 
             // Update and draw the UI stage on top of the game
@@ -72,23 +72,23 @@ public class GamePlayView extends BaseScreen {
                 } else {
                     game.setView(new GameOverView(controller.getLevel().levelNumber,false));
                 }
-                
-            } 
-            
+
+            }
+
 
         } else {
             // Update and draw the pause menu on top of everything else
-            
+
             pauseMenu.act(delta);
             pauseMenu.draw();
-            
+
             GamePlayUI.getButtonByName("Pause",stage).setVisible(false);
             }
-        
+
         } catch (NullPointerException e) {
             //rendering must complete before the game is over
         }
-        
+
     }
 
 
@@ -108,7 +108,7 @@ public class GamePlayView extends BaseScreen {
         }
 
         //box2DDebugRenderer.render(controller.getWorld(), camera.combined);
-        
+
         GamePlayUI.updateUI(stage);
         batch.end();
         stage.draw();

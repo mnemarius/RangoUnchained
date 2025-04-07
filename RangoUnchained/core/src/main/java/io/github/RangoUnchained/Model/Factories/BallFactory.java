@@ -1,5 +1,6 @@
 package io.github.RangoUnchained.Model.Factories;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.World;
 
@@ -19,7 +20,7 @@ import io.github.RangoUnchained.Views.Utils.Constants;
 public class BallFactory {
 
     public static BallEntity create(EntityData entityData) {
-        
+
         BallEntity ball = new BallEntity();
 
         ball.addComponent(createBodyComponent(entityData,ball));
@@ -45,7 +46,7 @@ public class BallFactory {
     private static final float MEDIUMPULSE = 0.01f;
     private static final float BIGPULSE = 0.03f;
 
-     
+
     private static Component createBodyComponent(EntityData entityData, BallEntity ball){
 
         //calculate radius
@@ -79,9 +80,18 @@ public class BallFactory {
     }
 
     private static Component createSpriteComponent(EntityData entityData){
+        String spritePath;
+
+        if (entityData.spritePath != null) {
+            spritePath = entityData.spritePath;
+        } else {
+            spritePath = entityData.type.type + "/" + entityData.type.subType + ".png";
+        }
+
         int size = entityData.type.size;
         float radius = size == 3  ? BIGBALLRADIUS : size == 2  ? MEDIUMBALLRADIUS : SMALLBALLRADIUS;
-        return new SpriteComponent(entityData.type.type+"/"+entityData.type.subType+".png",radius,radius);
+
+        return new SpriteComponent(spritePath, radius, radius);
     }
 
     private static Component createBounceComponent(EntityData entityData){
@@ -91,7 +101,7 @@ public class BallFactory {
     }
 
     private static Component createBallComponent(EntityData entityData){
-       
+
         int ballType = entityData.type.subType.toLowerCase().equals("armedillo") ? BallComponent.ARMEDILLOTYPE :
         entityData.type.subType.toLowerCase().equals("cactus") ? BallComponent.CACTUSTYPE:
         entityData.type.subType.toLowerCase().equals("tumbleweed") ? BallComponent.TUMBLEWEEDTYPE: -1;

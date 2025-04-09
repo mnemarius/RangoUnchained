@@ -1,10 +1,6 @@
 {
   "metaData": {
-    "levelnr": 1,
-    "theme": "Desert",
-    "completed": false,
-    "multiplayer": false,
-    "progress": 0,
+    "levelnr": 1
   },
   "entitiesData": [
 	{
@@ -19,13 +15,13 @@
 		}
 	},
 	{
-		"name": "Ball: Tumbleweed Medium",
+		"name": "Ball: Tumbleweed Small",
 		"position": {
-			"x": 300,
+			"x": 800,
 			"y": 400
 		},
 		"velocity": {
-			"x": 3
+			"x": -2
 		}
 	},
 	{
@@ -35,29 +31,20 @@
 			"y": 400
 		},
 		"velocity": {
-			"x": 3
-		}
-	},
-	{
-		"name": "Ball: Tumbleweed Medium",
-		"position": {
-			"x": 300,
-			"y": 400
-		},
-		"velocity": {
-			"x": -3
-		}
-	},
-	{
-		"name": "Ball: Tumbleweed Medium",
-		"position": {
-			"x": 600,
-			"y": 400
-		},
-		"velocity": {
 			"x": 2
 		}
 	},
+	{
+		"name": "Ball: Tumbleweed Medium",
+		"position": {
+			"x": 400,
+			"y": 400
+		},
+		"velocity": {
+			"x": -2
+		}
+	},
+	
 	{
 		"name": "ObsticleLeft",
 		"position": {

@@ -33,7 +33,7 @@ public class SelectLevelView extends BaseScreen {
         table.row();
         
         // Add level selection buttons
-        for (int i = 0; i <= 5; i++) {
+        for (int i = 0; i <= 6; i++) {
             final int level = i;
             String buttonText = "Level " + i;
             if (i== 0){

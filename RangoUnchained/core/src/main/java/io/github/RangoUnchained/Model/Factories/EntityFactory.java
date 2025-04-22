@@ -223,7 +223,7 @@ public class EntityFactory {
             width = 32/Constants.PPM;
             height = 1000/Constants.PPM*2;
             body = createBody(world, x, y, BodyDef.BodyType.StaticBody, createBoxFixture(width, height, CATEGORY_OBSTACLE,MASK_OBSTACLE),true);
-            sprite = new SpriteComponent("Background/red.png",width*Constants.PPM,height *Constants.PPM);
+            sprite = new SpriteComponent("Obstacles/Obstacle_1.png",width*Constants.PPM,height *Constants.PPM);
         }
 
 
@@ -260,7 +260,7 @@ public class EntityFactory {
             sprite = new SpriteComponent("Background/Roof.png",width*Constants.PPM,height*Constants.PPM);
 
         } else {
-            sprite = new SpriteComponent("Background/Wall.png",width*Constants.PPM,height*Constants.PPM);
+            sprite = new SpriteComponent("Obstacles/Obstacle_3.png",width*Constants.PPM,height*Constants.PPM);
         }
 
         ObstacleEntity obstacle;

@@ -74,3 +74,12 @@ Make sure an emulator is running **or** a physical Android device is connected v
 5. The game will be installed and launched on the emulator.
 
 Tip: You can create a new emulator via **Tools → Device Manager → Create Device**.
+
+### Option 3: download the apk to physical android devide
+
+
+1. Compile a .apk file by clicking the “Build” window -> Build Bundle(s) -> APK(s) -> Build APK(s) 
+2. File found in RangoUnchained/android/build/outputs/apk/debug 
+3. Download the .apk on your mobile device 
+4. Allow the requested permissions 
+5. Run the app 
